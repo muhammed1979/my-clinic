@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة ومصفوفة تقييم الخطة الوطنية للتنمية (OECD-DAC)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+    :root {
+      --navy: #0f2c59;
+      --navy-light: #1a3f7a;
+      --navy-soft: #eef3fa;
+      --border: #b8c4d6;
+      --border-dark: #7d8fa8;
+      --text: #1c2430;
+      --muted: #526075;
+      --bg: #f1f4f8;
+      --white: #ffffff;
+      --accent-red: #c0392b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    /* Action Toolbar (Hidden in Print) */
+    .toolbar {
+      max-width: 1050px;
+      margin: 0 auto 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 44, 89, 0.06);
+      position: sticky;
+      top: 8px;
+      z-index: 100;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border-dark);
+    }
+    .btn-outline:hover {
+      background: var(--navy-soft);
+    }
+
+    .btn-danger {
+      background: #fff;
+      color: var(--accent-red);
+      border-color: #e6b0aa;
+    }
+    .btn-danger:hover {
+      background: #fdedec;
+    }
+
+    .live-badge {
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Main Document Sheet */
+    .sheet {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid #d5dde8;
+      box-shadow: 0 6px 24px rgba(15, 44, 89, 0.08);
+      padding: 24px 28px 28px;
+      border-radius: 4px;
+    }
+
+    /* Top Brand Bar */
+    .brand-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .giz-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .giz-logo {
+      font-size: 26px;
+      font-weight: 900;
+      color: #c8102e;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .giz-text {
+      font-size: 10px;
+      line-height: 1.25;
+      color: #333;
+      border-left: 1.5px solid #c8102e;
+      padding-left: 8px;
+    }
+
+    /* Navy Main Header Banner */
+    .doc-banner {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 16px 20px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    .doc-banner h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .doc-banner p {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0.96;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 22px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Section 1: Metadata Grid */
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+
+    .meta-table tr {
+      border-bottom: 1px solid #e1e7f0;
+    }
+
+    .meta-table td {
+      padding: 9px 6px;
+      vertical-align: middle;
+    }
+
+    .meta-label {
+      width: 245px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .meta-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      border: 1px solid transparent;
+      border-bottom: 1px dashed var(--border-dark);
+      background: #fafcff;
+      padding: 7px 10px;
+      border-radius: 4px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .meta-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding: 4px 2px;
+    }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Scale Banner */
+    .scale-bar {
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--navy);
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      border-radius: 3px;
+      text-align: center;
+    }
+
+    /* Main Matrix Table (Desktop & Tablet) */
+    .matrix-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .matrix-table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      border: 1px solid var(--border-dark);
+      padding: 8px 9px;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    .matrix-table thead th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 13px;
+      padding: 10px 6px;
+    }
+
+    .matrix-table tbody tr:nth-child(even) {
+      background: #f9fbfd;
+    }
+
+    .col-criterion { width: 12%; }
+    .col-questions { width: 23%; }
+    .col-indicators { width: 21%; }
+    .col-sources { width: 18%; }
+    .col-score { width: 11%; }
+    .col-notes { width: 15%; }
+
+    .criterion-cell {
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      vertical-align: middle !important;
+      background: #f2f6fc;
+    }
+
+    .criterion-en {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 3px;
+      direction: ltr;
+    }
+
+    .cell-list {
+      margin: 0;
+      padding: 0 16px 0 0;
+      list-style-type: disc;
+    }
+
+    .cell-list li {
+      margin-bottom: 5px;
+    }
+
+    .cell-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .tools-line {
+      margin-top: 7px;
+      padding-top: 5px;
+      border-top: 1px dashed #cfd8e6;
+      font-size: 12.5px;
+    }
+
+    .tools-line strong {
+      color: var(--navy);
+    }
+
+    /* Score Cell */
+    .score-cell {
+      text-align: center;
+      vertical-align: middle !important;
+      background: #fff !important;
+    }
+
+    .score-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .score-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      direction: ltr;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .score-select {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      width: 50px;
+      height: 36px;
+      text-align: center;
+      border: 1.5px solid var(--navy);
+      border-radius: 6px;
+      background: #f7faff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .score-select:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(15, 44, 89, 0.16);
+      background: #fff;
+    }
+
+    .score-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      min-height: 22px;
+      display: inline-block;
+    }
+
+    /* Notes Textarea */
+    .notes-cell {
+      padding: 6px !important;
+      background: #fff !important;
+    }
+
+    .cell-textarea {
+      width: 100%;
+      min-height: 115px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px solid #dce3ee;
+      background: #fafcff;
+      padding: 7px 8px;
+      resize: vertical;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    .cell-textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    /* Section 3: Summary & Calculation */
+    .calc-banner {
+      background: var(--navy-soft);
+      border: 1.5px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .calc-formula {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-value-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 4px 12px;
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .calc-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rating-pill {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 13.5px;
+      background: #dde5f0;
+      color: var(--navy);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      border: 1px solid var(--border-dark);
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+
+    .summary-table th {
+      width: 28%;
+      background: #f2f6fc;
+      color: var(--navy);
+      text-align: right;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .summary-textarea {
+      width: 100%;
+      min-height: 78px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.55;
+      border: 1px solid #dce3ee;
+      background: #fafcff;
+      padding: 7px 9px;
+      resize: vertical;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    .summary-textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    /* Signatures Row */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      background: #fafcff;
+    }
+
+    .sign-field label {
+      display: block;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+
+    .sign-field input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .sign-field input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 22px;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--border);
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ======================================================
+       MOBILE RESPONSIVE DESIGN (Cards layout, no squishing!)
+       ====================================================== */
+    @media screen and (max-width: 780px) {
+      body {
+        padding: 10px 8px 30px;
+        font-size: 14px;
+      }
+
+      /* Non-sticky compact toolbar on mobile so it doesn't cover content */
+      .toolbar {
+        position: static;
+        padding: 10px;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+
+      .btn {
+        font-size: 12.5px;
+        padding: 8px 8px;
+        width: 100%;
+      }
+
+      .live-badge {
+        width: 100%;
+        font-size: 13px;
+        padding: 7px 10px;
+      }
+
+      .sheet {
+        padding: 14px 12px 20px;
+      }
+
+      .doc-banner {
+        padding: 14px 12px;
+      }
+
+      .doc-banner h1 {
+        font-size: 17px;
+      }
+
+      .doc-banner p {
+        font-size: 13px;
+      }
+
+      .section-title {
+        font-size: 15px;
+      }
+
+      /* Metadata stacked cleanly */
+      .meta-table td {
+        display: block;
+        width: 100%;
+        padding: 5px 2px;
+      }
+
+      .meta-label {
+        width: 100%;
+        white-space: normal;
+        padding-bottom: 2px;
+        color: var(--navy);
+      }
+
+      .meta-input {
+        border: 1px solid var(--border);
+      }
+
+      /* Convert 6-column Matrix Table into readable Mobile Cards */
+      .matrix-wrapper {
+        overflow-x: visible;
+      }
+
+      .matrix-table {
+        min-width: 0;
+        width: 100%;
+        display: block;
+        table-layout: auto;
+      }
+
+      .matrix-table thead {
+        display: none;
+      }
+
+      .matrix-table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      .matrix-table tbody tr {
+        display: block;
+        width: 100%;
+        margin-bottom: 16px;
+        border: 1.5px solid var(--navy);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff !important;
+        box-shadow: 0 3px 10px rgba(15, 44, 89, 0.07);
+      }
+
+      .matrix-table tbody td {
+        display: block;
+        width: 100% !important;
+        border: none;
+        border-bottom: 1px solid #e2e8f2;
+        padding: 10px 12px;
+        text-align: right;
+      }
+
+      .matrix-table tbody td:last-child {
+        border-bottom: none;
+      }
+
+      /* Card Header (Criterion Title) */
+      .matrix-table tbody td.criterion-cell {
+        background: var(--navy);
+        color: #fff;
+        font-size: 16px;
+        padding: 10px 14px;
+        text-align: right;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .matrix-table tbody td.criterion-cell .criterion-en {
+        color: #d6e4ff;
+        margin-top: 0;
+        font-size: 13px;
+      }
+
+      /* Field Labels inside each card */
+      .matrix-table tbody td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 800;
+        font-size: 12.5px;
+        color: var(--navy);
+        margin-bottom: 6px;
+        background: var(--navy-soft);
+        padding: 3px 8px;
+        border-radius: 4px;
+        border-right: 3px solid var(--navy);
+      }
+
+      /* Score row inside mobile card */
+      .matrix-table tbody td.score-cell {
+        background: #f7faff !important;
+      }
+
+      .score-box {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 4px 2px;
+      }
+
+      .score-select {
+        width: 64px;
+        height: 40px;
+        font-size: 16px;
+      }
+
+      .score-tag {
+        font-size: 13px;
+        padding: 4px 12px;
+      }
+
+      .notes-cell {
+        padding: 10px 12px !important;
+      }
+
+      .cell-textarea {
+        min-height: 90px;
+        font-size: 13.5px;
+      }
+
+      /* Summary & Signatures stacked */
+      .calc-banner {
+        padding: 12px;
+      }
+
+      .calc-formula {
+        font-size: 14px;
+      }
+
+      .summary-table th,
+      .summary-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .sign-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    /* ======================================================
+       PRINT STYLING (Always Official 6-Column A4 Layout)
+       ====================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 12mm 10mm;
+      }
+
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        font-size: 11.5px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .toolbar, .toast {
+        display: none !important;
+      }
+
+      .sheet {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .doc-banner {
+        padding: 11px 14px;
+        margin-bottom: 12px;
+      }
+
+      .doc-banner h1 { font-size: 17px; }
+      .doc-banner p { font-size: 13px; }
+
+      .section-title {
+        font-size: 13.5px;
+        margin: 14px 0 8px;
+      }
+
+      .matrix-wrapper {
+        overflow: visible !important;
+      }
+
+      .matrix-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        display: table !important;
+        table-layout: fixed !important;
+        font-size: 11px;
+      }
+
+      .matrix-table thead {
+        display: table-header-group !important;
+      }
+
+      .matrix-table tbody {
+        display: table-row-group !important;
+      }
+
+      .matrix-table tr {
+        display: table-row !important;
+        page-break-inside: avoid;
+      }
+
+      .matrix-table th,
+      .matrix-table td {
+        display: table-cell !important;
+        padding: 5px 6px;
+        border: 1px solid var(--border-dark) !important;
+      }
+
+      .matrix-table tbody td[data-label]::before {
+        display: none !important;
+      }
+
+      .meta-input,
+      .cell-textarea,
+      .summary-textarea,
+      .sign-field input,
+      .score-select {
+        background: transparent !important;
+        border-color: #bbb !important;
+        box-shadow: none !important;
+      }
+
+      .cell-textarea,
+      .summary-textarea {
+        border: none !important;
+        resize: none !important;
+        overflow: visible !important;
+      }
+
+      .score-select {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 1px solid var(--navy) !important;
+        width: 36px;
+        height: 28px;
+        font-size: 13px;
+      }
+
+      .calc-banner,
+      .sign-grid {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      <button type="button" class="btn btn-outline" onclick="exportJSON()">💾 حفظ البيانات (JSON)</button>
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('importFile').click()">📂 استيراد بيانات</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      <button type="button" class="btn btn-danger" onclick="resetForm()">🗑️ تفريغ الاستمارة</button>
+    </div>
+    <div class="live-badge" id="toolbarSummary">
+      المتوسط العام: 0.00 / 5 (0 من 6 معايير)
+    </div>
+  </div>
+
+  <!-- Main Official Form Sheet -->
+  <div class="sheet" id="evaluationForm">
+
+    <!-- Top GIZ Header -->
+    <div class="brand-bar">
+      <div class="giz-block">
+        <div class="giz-logo">giz</div>
+        <div class="giz-text">
+          Deutsche Gesellschaft<br>
+          für Internationale<br>
+          Zusammenarbeit (GIZ) GmbH
+        </div>
+      </div>
+    </div>
+
+    <!-- Navy Title Banner -->
+    <header class="doc-banner">
+      <h1>استمارة ومصفوفة تقييم الخطة الوطنية للتنمية</h1>
+      <p>وفق أفضل الممارسات ومعايير التقييم الستة لمنظمة التعاون الاقتصادي والتنمية (OECD-DAC)</p>
+    </header>
+
+    <!-- Section 1 -->
+    <div class="section-title">
+      <span>أولاً: البيانات التعريفية بالخطة / البرنامج محل التقييم</span>
+    </div>
+
+    <table class="meta-table">
+      <tr>
+        <td class="meta-label">عنوان المحور أو البرنامج التنموي:</td>
+        <td>
+          <input type="text" class="meta-input" data-field="programTitle" placeholder="أدخل عنوان المحور أو البرنامج التنموي..." />
+        </td>
+      </tr>
+      <tr>
+        <td class="meta-label">الجهة الحكومية المنفذة والشركاء:</td>
+        <td>
+          <input type="text" class="meta-input" data-field="implementingAgency" placeholder="أدخل الجهة الحكومية المنفذة والشركاء..." />
+        </td>
+      </tr>
+      <tr>
+        <td class="meta-label">الفترة الزمنية المشمولة بالتقييم:</td>
+        <td>
+          <input type="text" class="meta-input" data-field="evaluationPeriod" placeholder="مثال: 2024 - 2026" />
+        </td>
+      </tr>
+      <tr>
+        <td class="meta-label">نوع التقييم:</td>
+        <td>
+          <div class="checkbox-group">
+            <label class="check-item">
+              <input type="checkbox" data-field="evalType_midterm" />
+              <span>مرحلي (منتصف المدة)</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-field="evalType_final" />
+              <span>ختامي</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-field="evalType_expost" />
+              <span>تقييم أثر لاحق</span>
+            </label>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="meta-label">مصادر الأدلة المعتمدة:</td>
+        <td>
+          <div class="checkbox-group">
+            <label class="check-item">
+              <input type="checkbox" data-field="src_reports" />
+              <span>تقارير متابعة</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-field="src_stats" />
+              <span>بيانات إحصائية</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-field="src_interviews" />
+              <span>مقابلات / استبيانات</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-field="src_fieldvisits" />
+              <span>زيارات ميدانية</span>
+            </label>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Section 2 -->
+    <div class="section-title">
+      <span>ثانياً: استمارة ومصفوفة التقييم التفصيلية وفق معايير OECD-DAC الستة</span>
+    </div>
+
+    <div class="scale-bar">
+      مقياس التقييم المعتمد لكل معيار: (1 ضعيف جداً &nbsp;|&nbsp; 2 ضعيف &nbsp;|&nbsp; 3 متوسط &nbsp;|&nbsp; 4 جيد &nbsp;|&nbsp; 5 ممتاز)
+    </div>
+
+    <div class="matrix-wrapper">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th class="col-criterion">المعيار</th>
+            <th class="col-questions">الأسئلة التقييمية التفصيلية</th>
+            <th class="col-indicators">مؤشرات التحقق القياسية</th>
+            <th class="col-sources">مصادر البيانات وأدوات الجمع</th>
+            <th class="col-score">الدرجة<br>(1-5)</th>
+            <th class="col-notes">الأدلة والملاحظات الميدانية</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- 1. Relevance -->
+          <tr>
+            <td class="criterion-cell">
+              <span>1. الملاءمة</span>
+              <span class="criterion-en">(Relevance)</span>
+            </td>
+            <td data-label="الأسئلة التقييمية التفصيلية">
+              <ul class="cell-list">
+                <li>مدى تطابق أهداف الخطة مع الأولويات الوطنية واحتياجات المواطنين الفعلية.</li>
+                <li>الاستناد إلى دراسات تشخيصية حديثة ومشاورات مجتمعية.</li>
+                <li>مرونة الخطة في التكيف مع المتغيرات والأزمات الطارئة.</li>
+              </ul>
+            </td>
+            <td data-label="مؤشرات التحقق القياسية">
+              <ul class="cell-list">
+                <li>نسبة البرامج المرتبطة بأولويات الخطط القطاعية والمناطقية.</li>
+                <li>عدد الجلسات التشاورية مع الفئات المستهدفة.</li>
+                <li>عدد التعديلات المعتمدة استجابة للمستجدات.</li>
+              </ul>
+            </td>
+            <td data-label="مصادر البيانات وأدوات الجمع">
+              وثيقة الخطة، محاضر المشاورات، مسؤولو التخطيط والمستفيدون.
+              <div class="tools-line">
+                <strong>الأدوات:</strong> تحليل الوثائق، مقابلات شبه مهيكلة، مجموعات نقاش مركزة.
+              </div>
+            </td>
+            <td class="score-cell" data-label="الدرجة (1 - 5)">
+              <div class="score-box">
+                <div class="score-inline">
+                  <select class="score-select" data-score="1" data-field="score_1" onchange="calculateScores()">
+                    <option value="">—</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                  <span>/ 5</span>
+                </div>
+                <span class="score-tag" id="tag_1"></span>
+              </div>
+            </td>
+            <td class="notes-cell" data-label="الأدلة والملاحظات الميدانية">
+              <textarea class="cell-textarea" data-field="notes_1" placeholder="اكتب الأدلة والملاحظات الميدانية..."></textarea>
+            </td>
+          </tr>
+
+          <!-- 2. Coherence -->
+          <tr>
+            <td class="criterion-cell">
+              <span>2. الاتساق</span>
+              <span class="criterion-en">(Coherence)</span>
+            </td>
+            <td data-label="الأسئلة التقييمية التفصيلية">
+              <ul class="cell-list">
+                <li>الاتساق الداخلي: تكامل برامج الوزارات ومنع التعارض والازدواجية.</li>
+                <li>الاتساق الخارجي: التوافق مع الاستراتيجيات الوطنية وأهداف التنمية المستدامة.</li>
+              </ul>
+            </td>
+            <td data-label="مؤشرات التحقق القياسية">
+              <ul class="cell-list">
+                <li>نسبة التداخل أو الازدواجية بين مشاريع الجهات.</li>
+                <li>عدد اللجان التنسيقية المشتركة الفاعلة.</li>
+                <li>نسبة المؤشرات المربوطة بأهداف التنمية المستدامة.</li>
+              </ul>
+            </td>
+            <td data-label="مصادر البيانات وأدوات الجمع">
+              الخطط القطاعية، مصفوفات المؤشرات، تقارير اللجان المشتركة.
+              <div class="tools-line">
+                <strong>الأدوات:</strong> تحليل التقاطعات المؤسسية، مقابلات منسقي الوزارات.
+              </div>
+            </td>
+            <td class="score-cell" data-label="الدرجة (1 - 5)">
+              <div class="score-box">
+                <div class="score-inline">
+                  <select class="score-select" data-score="2" data-field="score_2" onchange="calculateScores()">
+                    <option value="">—</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                  <span>/ 5</span>
+                </div>
+                <span class="score-tag" id="tag_2"></span>
+              </div>
+            </td>
+            <td class="notes-cell" data-label="الأدلة والملاحظات الميدانية">
+              <textarea class="cell-textarea" data-field="notes_2" placeholder="اكتب الأدلة والملاحظات الميدانية..."></textarea>
+            </td>
+          </tr>
+
+          <!-- 3. Effectiveness -->
+          <tr>
+            <td class="criterion-cell">
+              <span>3. الفعالية</span>
+              <span class="criterion-en">(Effectiveness)</span>
+            </td>
+            <td data-label="الأسئلة التقييمية التفصيلية">
+              <ul class="cell-list">
+                <li>نسبة تحقق المخرجات والنتائج المخططة لكل محور.</li>
+                <li>العوامل التشريعية والمؤسسية المسرعة أو المعيقة للتنفيذ.</li>
+                <li>عدالة توزيع النتائج بين المحافظات والفئات.</li>
+              </ul>
+            </td>
+            <td data-label="مؤشرات التحقق القياسية">
+              <ul class="cell-list">
+                <li>معدل الإنجاز الفعلي مقارنة بالمستهدف السنوي.</li>
+                <li>الفجوة التنموية في المؤشرات بين المحافظات والفئات.</li>
+                <li>نسبة المشاريع المتعثرة وأسباب تعثرها.</li>
+              </ul>
+            </td>
+            <td data-label="مصادر البيانات وأدوات الجمع">
+              تقارير المتابعة، قواعد البيانات الإدارية، المستفيدون.
+              <div class="tools-line">
+                <strong>الأدوات:</strong> تحليل السلاسل الزمنية، استبيانات الرضا، زيارات ميدانية.
+              </div>
+            </td>
+            <td class="score-cell" data-label="الدرجة (1 - 5)">
+              <div class="score-box">
+                <div class="score-inline">
+                  <select class="score-select" data-score="3" data-field="score_3" onchange="calculateScores()">
+                    <option value="">—</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                  <span>/ 5</span>
+                </div>
+                <span class="score-tag" id="tag_3"></span>
+              </div>
+            </td>
+            <td class="notes-cell" data-label="الأدلة والملاحظات الميدانية">
+              <textarea class="cell-textarea" data-field="notes_3" placeholder="اكتب الأدلة والملاحظات الميدانية..."></textarea>
+            </td>
+          </tr>
+
+          <!-- 4. Efficiency -->
+          <tr>
+            <td class="criterion-cell">
+              <span>4. الكفاءة</span>
+              <span class="criterion-en">(Efficiency)</span>
+            </td>
+            <td data-label="الأسئلة التقييمية التفصيلية">
+              <ul class="cell-list">
+                <li>تنفيذ البرامج ضمن الموازنات المعتمدة وبأقل تكلفة ممكنة.</li>
+                <li>الالتزام بالجداول الزمنية وصرف المخصصات المالية.</li>
+                <li>توفر بدائل تنفيذية أكثر توفيراً للموارد والوقت.</li>
+              </ul>
+            </td>
+            <td data-label="مؤشرات التحقق القياسية">
+              <ul class="cell-list">
+                <li>نسبة الصرف الفعلي إلى الموازنة المرصودة.</li>
+                <li>متوسط تكلفة الوحدة للمخرج مقارنة بالمعايير.</li>
+                <li>متوسط فترة التأخير في الإنجاز وصرف الدفعات.</li>
+              </ul>
+            </td>
+            <td data-label="مصادر البيانات وأدوات الجمع">
+              التقارير المالية، العقود والعطاءات، إدارات المالية.
+              <div class="tools-line">
+                <strong>الأدوات:</strong> تحليل التكلفة والفعالية، تتبع الإنفاق، مقابلات المشتريات.
+              </div>
+            </td>
+            <td class="score-cell" data-label="الدرجة (1 - 5)">
+              <div class="score-box">
+                <div class="score-inline">
+                  <select class="score-select" data-score="4" data-field="score_4" onchange="calculateScores()">
+                    <option value="">—</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                  <span>/ 5</span>
+                </div>
+                <span class="score-tag" id="tag_4"></span>
+              </div>
+            </td>
+            <td class="notes-cell" data-label="الأدلة والملاحظات الميدانية">
+              <textarea class="cell-textarea" data-field="notes_4" placeholder="اكتب الأدلة والملاحظات الميدانية..."></textarea>
+            </td>
+          </tr>
+
+          <!-- 5. Impact -->
+          <tr>
+            <td class="criterion-cell">
+              <span>5. الأثر</span>
+              <span class="criterion-en">(Impact)</span>
+            </td>
+            <td data-label="الأسئلة التقييمية التفصيلية">
+              <ul class="cell-list">
+                <li>التغييرات الهيكلية طويلة المدى الاقتصادية والاجتماعية والبيئية.</li>
+                <li>رصد الآثار الجانبية غير المقصودة (الإيجابية والسلبية).</li>
+                <li>حجم التغيير الذي يُعزى فعلياً لتدخلات الخطة.</li>
+              </ul>
+            </td>
+            <td data-label="مؤشرات التحقق القياسية">
+              <ul class="cell-list">
+                <li>التغير في المؤشرات الكلية (الفقر، البطالة، النمو، الخدمات).</li>
+                <li>مؤشرات الأثر البيئي والاجتماعي.</li>
+                <li>الفارق بين المناطق المشمولة وغير المشمولة بالتدخلات.</li>
+              </ul>
+            </td>
+            <td data-label="مصادر البيانات وأدوات الجمع">
+              المسوح الوطنية، الإحصاءات الرسمية، المجتمعات المحلية.
+              <div class="tools-line">
+                <strong>الأدوات:</strong> التصميم شبه التجريبي (قبل/بعد)، مسوحات، دراسات حالة.
+              </div>
+            </td>
+            <td class="score-cell" data-label="الدرجة (1 - 5)">
+              <div class="score-box">
+                <div class="score-inline">
+                  <select class="score-select" data-score="5" data-field="score_5" onchange="calculateScores()">
+                    <option value="">—</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                  <span>/ 5</span>
+                </div>
+                <span class="score-tag" id="tag_5"></span>
+              </div>
+            </td>
+            <td class="notes-cell" data-label="الأدلة والملاحظات الميدانية">
+              <textarea class="cell-textarea" data-field="notes_5" placeholder="اكتب الأدلة والملاحظات الميدانية..."></textarea>
+            </td>
+          </tr>
+
+          <!-- 6. Sustainability -->
+          <tr>
+            <td class="criterion-cell">
+              <span>6. الاستدامة</span>
+              <span class="criterion-en">(Sustainability)</span>
+            </td>
+            <td data-label="الأسئلة التقييمية التفصيلية">
+              <ul class="cell-list">
+                <li>توفر موارد مالية وتشغيلية لاستمرار المشاريع بعد انتهاء الخطة.</li>
+                <li>إدماج المخرجات ضمن الأطر والهياكل المؤسسية الدائمة.</li>
+                <li>مستوى القدرات الوطنية والملكية المجتمعية للنتائج.</li>
+              </ul>
+            </td>
+            <td data-label="مؤشرات التحقق القياسية">
+              <ul class="cell-list">
+                <li>نسبة المشاريع ذات موازنة تشغيل وصيانة معتمدة.</li>
+                <li>عدد التشريعات واللوائح الداعمة للاستمرارية.</li>
+                <li>نسبة الكوادر الوطنية المدربة والمستمرة في الإدارة.</li>
+              </ul>
+            </td>
+            <td data-label="مصادر البيانات وأدوات الجمع">
+              الموازنات التشغيلية اللاحقة، التشريعات، الجهات المشغلة.
+              <div class="tools-line">
+                <strong>الأدوات:</strong> تحليل المخاطر المؤسسية والمالية، مراجعة خطط التسليم.
+              </div>
+            </td>
+            <td class="score-cell" data-label="الدرجة (1 - 5)">
+              <div class="score-box">
+                <div class="score-inline">
+                  <select class="score-select" data-score="6" data-field="score_6" onchange="calculateScores()">
+                    <option value="">—</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                  <span>/ 5</span>
+                </div>
+                <span class="score-tag" id="tag_6"></span>
+              </div>
+            </td>
+            <td class="notes-cell" data-label="الأدلة والملاحظات الميدانية">
+              <textarea class="cell-textarea" data-field="notes_6" placeholder="اكتب الأدلة والملاحظات الميدانية..."></textarea>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section-title">
+      <span>ثالثاً: خلاصة الحكم التقييمي والتوصيات التنفيذية</span>
+    </div>
+
+    <!-- Automatic Calculation Box -->
+    <div class="calc-banner">
+      <div class="calc-formula">
+        <span>المتوسط العام للتقييم (من 5):</span>
+        <span>مجموع درجات المعايير الستة</span>
+        (<strong id="totalSumDisplay">0</strong>)
+        <span>÷ 6 =</span>
+        <span class="calc-value-box" id="averageScoreDisplay">0.00</span>
+        <span>من 5</span>
+      </div>
+      <div class="calc-meta">
+        <span style="font-size:12.5px; color:var(--muted); font-weight:700;" id="filledCountDisplay">المعايير المُقيّمة: 0 من 6</span>
+        <span class="rating-pill" id="overallRatingLabel">بانتظار إدخال الدرجات</span>
+      </div>
+    </div>
+
+    <!-- Executive Summary Table -->
+    <table class="summary-table">
+      <tr>
+        <th>أبرز نقاط القوة المثبتة بالأدلة:</th>
+        <td>
+          <textarea class="summary-textarea" data-field="strengths" placeholder="اذكر أبرز نقاط القوة المثبتة بالأدلة..."></textarea>
+        </td>
+      </tr>
+      <tr>
+        <th>أهم الفجوات والتحديات الهيكلية:</th>
+        <td>
+          <textarea class="summary-textarea" data-field="gaps" placeholder="اذكر أهم الفجوات والتحديات الهيكلية..."></textarea>
+        </td>
+      </tr>
+      <tr>
+        <th>التوصيات القابلة للتنفيذ<br><span style="font-weight:600; font-size:12px; color:var(--muted);">(الجهة المسؤولة / الأولوية / الإطار الزمني)</span>:</th>
+        <td>
+          <textarea class="summary-textarea" data-field="recommendations" placeholder="اذكر التوصيات القابلة للتنفيذ مع تحديد الجهة المسؤولة، الأولوية، والإطار الزمني..."></textarea>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Signatures & Approval -->
+    <div class="sign-grid">
+      <div class="sign-field">
+        <label for="teamLead">اسم رئيس فريق التقييم:</label>
+        <input type="text" id="teamLead" data-field="teamLead" placeholder="الاسم الكامل والمنصب..." />
+      </div>
+      <div class="sign-field">
+        <label for="signature">التوقيع:</label>
+        <input type="text" id="signature" data-field="signature" placeholder="التوقيع أو الاسم..." />
+      </div>
+      <div class="sign-field">
+        <label for="approvalDate">تاريخ الاعتماد:</label>
+        <input type="date" id="approvalDate" data-field="approvalDate" />
+      </div>
+    </div>
+
+    <!-- Official Footer -->
+    <footer class="doc-footer">
+      استمارة تقييم الجاهزية المؤسسية والفنية - تقييم منتصف المدة - ورشة تكامل نظم المتابعة مع عمليات اتخاذ القرار وتطبيق تقييم منتصف المدة
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'oecd_dac_evaluation_form_v1';
+
+    const SCORE_META = {
+      1: { label: 'ضعيف جداً', bg: '#fdedec', color: '#c0392b' },
+      2: { label: 'ضعيف',      bg: '#fef5e7', color: '#d35400' },
+      3: { label: 'متوسط',     bg: '#fef9e7', color: '#9a7d0a' },
+      4: { label: 'جيد',       bg: '#eafaf1', color: '#1e8449' },
+      5: { label: 'ممتاز',     bg: '#e8f8f5', color: '#0e6251' }
+    };
+
+    function getOverallRating(avg, filledCount) {
+      if (filledCount === 0) {
+        return { label: 'بانتظار إدخال الدرجات', bg: '#dde5f0', color: '#0f2c59' };
+      }
+      if (avg < 1.8) return { label: 'التقدير العام: ضعيف جداً', bg: '#fdedec', color: '#c0392b' };
+      if (avg < 2.6) return { label: 'التقدير العام: ضعيف',      bg: '#fef5e7', color: '#d35400' };
+      if (avg < 3.4) return { label: 'التقدير العام: متوسط',     bg: '#fef9e7', color: '#9a7d0a' };
+      if (avg < 4.2) return { label: 'التقدير العام: جيد',       bg: '#eafaf1', color: '#1e8449' };
+      return             { label: 'التقدير العام: ممتاز',     bg: '#e8f8f5', color: '#0e6251' };
+    }
+
+    function calculateScores() {
+      let sum = 0;
+      let filled = 0;
+
+      for (let i = 1; i <= 6; i++) {
+        const sel = document.querySelector(`select[data-score="${i}"]`);
+        const tag = document.getElementById(`tag_${i}`);
+        const val = parseInt(sel.value, 10);
+
+        if (!isNaN(val) && val >= 1 && val <= 5) {
+          sum += val;
+          filled++;
+          const meta = SCORE_META[val];
+          tag.textContent = meta.label;
+          tag.style.background = meta.bg;
+          tag.style.color = meta.color;
+        } else {
+          tag.textContent = '';
+          tag.style.background = 'transparent';
+        }
+      }
+
+      const average = sum / 6;
+      const avgFormatted = average.toFixed(2);
+
+      document.getElementById('totalSumDisplay').textContent = sum;
+      document.getElementById('averageScoreDisplay').textContent = avgFormatted;
+      document.getElementById('filledCountDisplay').textContent = `المعايير المُقيّمة: ${filled} من 6`;
+
+      const rating = getOverallRating(average, filled);
+      const pill = document.getElementById('overallRatingLabel');
+      pill.textContent = rating.label;
+      pill.style.background = rating.bg;
+      pill.style.color = rating.color;
+
+      document.getElementById('toolbarSummary').textContent =
+        `المتوسط العام: ${avgFormatted} / 5 (${filled} من 6 معايير)`;
+
+      saveToLocalStorage();
+    }
+
+    function collectFormData() {
+      const data = {};
+      document.querySelectorAll('[data-field]').forEach(el => {
+        const key = el.getAttribute('data-field');
+        data[key] = el.type === 'checkbox' ? el.checked : el.value;
+      });
+      return data;
+    }
+
+    function applyFormData(data) {
+      if (!data || typeof data !== 'object') return;
+      document.querySelectorAll('[data-field]').forEach(el => {
+        const key = el.getAttribute('data-field');
+        if (key in data) {
+          if (el.type === 'checkbox') {
+            el.checked = Boolean(data[key]);
+          } else {
+            el.value = data[key];
+          }
+        }
+      });
+      autoResizeAllTextareas();
+      calculateScores();
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(collectFormData()));
+      } catch (e) {}
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          applyFormData(JSON.parse(raw));
+          return;
+        }
+      } catch (e) {}
+      calculateScores();
+    }
+
+    function exportJSON() {
+      const data = collectFormData();
+      const title = (data.programTitle || 'OECD_DAC_Evaluation').trim().replace(/[\\/:*?"<>|]/g, '_');
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم حفظ ملف البيانات بنجاح');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          applyFormData(parsed);
+          showToast('تم استيراد البيانات بنجاح');
+        } catch (err) {
+          alert('تعذر قراءة الملف. يرجى التأكد من اختيار ملف JSON صحيح.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetForm() {
+      if (!confirm('هل أنت متأكد من تفريغ جميع الحقول والدرجات؟')) return;
+      document.querySelectorAll('[data-field]').forEach(el => {
+        if (el.type === 'checkbox') el.checked = false;
+        else el.value = '';
+      });
+      localStorage.removeItem(STORAGE_KEY);
+      autoResizeAllTextareas();
+      calculateScores();
+      showToast('تم تفريغ الاستمارة');
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.max(el.scrollHeight, el.classList.contains('cell-textarea') ? 90 : 74) + 'px';
+    }
+
+    function autoResizeAllTextareas() {
+      document.querySelectorAll('textarea').forEach(autoResizeTextarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    // Bind events
+    document.querySelectorAll('[data-field]').forEach(el => {
+      el.addEventListener('input', () => {
+        if (el.tagName === 'TEXTAREA') autoResizeTextarea(el);
+        saveToLocalStorage();
+      });
+      el.addEventListener('change', saveToLocalStorage);
+    });
+
+    window.addEventListener('DOMContentLoaded', loadFromLocalStorage);
+  </script>
+</body>
+</html>
