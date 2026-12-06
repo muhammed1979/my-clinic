@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة التشخيص المؤسسي — GIZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #122644;
+      --navy-light: #e8eef5;
+      --crimson: #c8102e;
+      --crimson-light: #fdf2f4;
+      --slate-900: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --radius: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: #eef2f6;
+      color: var(--slate-900);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* ================= Sticky Toolbar ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+      border-bottom: 3px solid var(--crimson);
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .autosave-badge {
+      font-size: 12px;
+      color: #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-select {
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: var(--navy-dark);
+      color: var(--white);
+      cursor: pointer;
+      max-width: 210px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-word {
+      background: #2b579a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-word:hover { background: #1e4278; }
+
+    .btn-print {
+      background: var(--crimson);
+      color: #fff;
+    }
+    .btn-print:hover { background: #a60d26; }
+
+    .btn-json {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-json:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-danger {
+      background: #7f1d1d;
+      color: #fecaca;
+      border: 1px solid rgba(254, 202, 202, 0.3);
+    }
+    .btn-danger:hover { background: #991b1b; color: #fff; }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--navy);
+      border: 1px solid var(--slate-300);
+    }
+    .btn-secondary:hover { background: var(--slate-200); }
+
+    .btn-add {
+      background: var(--navy-light);
+      color: var(--navy);
+      border: 1px dashed var(--navy);
+      margin-top: 8px;
+      font-size: 13px;
+      padding: 6px 14px;
+    }
+    .btn-add:hover { background: #dce6f2; }
+
+    .btn-del-row {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 0;
+    }
+    .btn-del-row:hover { background: var(--red); color: #fff; }
+
+    /* ================= Main Document Container ================= */
+    .doc-container {
+      max-width: 1020px;
+      margin: 22px auto 48px;
+      padding: 0 14px;
+    }
+
+    .page-card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--slate-200);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    /* ================= Official Header ================= */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-titles {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .doc-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .doc-subtitle-ar {
+      margin: 4px 0 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .doc-subtitle-en {
+      margin: 0;
+      font-size: 12px;
+      color: var(--slate-600);
+      direction: ltr;
+      text-align: right;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .giz-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: left;
+      direction: ltr;
+      border-right: 3px solid var(--crimson);
+      padding-right: 12px;
+      min-width: 170px;
+    }
+
+    .giz-logo {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--crimson);
+      letter-spacing: -1px;
+      line-height: 1;
+      font-family: Arial, sans-serif;
+    }
+
+    .giz-text {
+      font-size: 10px;
+      line-height: 1.25;
+      color: var(--slate-700);
+      margin-top: 4px;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ================= Info Boxes & Section Headers ================= */
+    .info-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-right: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .info-box-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+
+    .info-box p {
+      margin: 0;
+      color: var(--slate-700);
+    }
+
+    .guidelines-list {
+      margin: 0;
+      padding-right: 20px;
+      color: var(--slate-700);
+    }
+
+    .guidelines-list li {
+      margin-bottom: 4px;
+    }
+
+    .section-bar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-right: 5px solid var(--crimson);
+    }
+
+    .section-note {
+      background: var(--navy-light);
+      color: var(--navy-dark);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-left: 1px solid var(--slate-300);
+      border-right: 1px solid var(--slate-300);
+    }
+
+    .sub-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 22px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--navy-light);
+    }
+
+    /* ================= Form Inputs ================= */
+    input[type="text"],
+    input[type="date"],
+    textarea,
+    select.form-select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--slate-900);
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      padding: 8px 10px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    textarea:focus,
+    select.form-select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 58px;
+      line-height: 1.5;
+    }
+
+    /* ================= Tables ================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.official-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      background: var(--white);
+    }
+
+    table.official-table th,
+    table.official-table td {
+      border: 1px solid var(--slate-300);
+      padding: 9px 10px;
+      vertical-align: top;
+      text-align: right;
+    }
+
+    table.official-table th {
+      background: var(--slate-100);
+      color: var(--navy);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    table.official-table tbody tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    .meta-table td:first-child {
+      width: 30%;
+      background: var(--slate-50);
+      font-weight: 700;
+      color: var(--navy);
+      vertical-align: middle;
+    }
+
+    .maturity-table td:first-child {
+      text-align: center;
+      font-weight: 800;
+      color: var(--navy);
+      width: 10%;
+    }
+    .maturity-table td:nth-child(2) {
+      font-weight: 700;
+      width: 24%;
+    }
+
+    /* ================= Rating Controls ================= */
+    .rating-cell {
+      text-align: center !important;
+      vertical-align: middle !important;
+      min-width: 195px;
+    }
+
+    .rating-circles {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      direction: ltr;
+    }
+
+    .score-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      padding: 0;
+    }
+
+    .score-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--navy-light);
+    }
+
+    .score-btn.selected {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--white);
+      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.22);
+      transform: scale(1.06);
+    }
+
+    .na-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .na-btn:hover {
+      border-color: var(--slate-600);
+      color: var(--slate-900);
+    }
+
+    .na-btn.active {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .criterion-name {
+      font-weight: 800;
+      color: var(--navy);
+      min-width: 145px;
+    }
+
+    .criterion-q {
+      min-width: 210px;
+      color: var(--slate-900);
+    }
+
+    /* ================= Axis Summary Box ================= */
+    .axis-summary {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-300);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 14px 16px;
+      margin-top: -14px;
+      margin-bottom: 26px;
+    }
+
+    .axis-summary-title {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .axis-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .metric-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .metric-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--navy-light);
+      padding: 2px 12px;
+      border-radius: 999px;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .metric-note {
+      font-size: 11.5px;
+      color: var(--amber);
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .axis-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    /* ================= Overall Summary & Interpretation ================= */
+    .summary-total-row td {
+      background: var(--navy-light) !important;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .maturity-highlight td {
+      background: #fef3c7 !important;
+      color: #78350f !important;
+      font-weight: 800;
+      border-color: #f59e0b !important;
+    }
+
+    .maturity-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .badge-very-weak { background: #fee2e2; color: #991b1b; }
+    .badge-weak { background: #ffedd5; color: #9a3412; }
+    .badge-medium { background: #fef3c7; color: #92400e; }
+    .badge-advanced { background: #dcfce7; color: #166534; }
+    .badge-mature { background: #dbeafe; color: #1e40af; }
+    .badge-empty { background: var(--slate-200); color: var(--slate-600); }
+
+    /* ================= Commitments & Closing ================= */
+    .numbered-list-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .numbered-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .num-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .doc-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--slate-600);
+      border-top: 2px solid var(--slate-200);
+      padding-top: 12px;
+      margin-top: 24px;
+      font-weight: 600;
+    }
+
+    /* ================= Modal & Toast ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 10px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border-top: 4px solid var(--crimson);
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .modal-text {
+      margin: 0 0 18px;
+      color: var(--slate-700);
+      font-size: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--navy-dark);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      z-index: 2500;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      border-right: 4px solid var(--crimson);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= Responsive Mobile Layout (<768px) ================= */
+    @media (max-width: 768px) {
+      .page-card {
+        padding: 16px 14px;
+        margin-bottom: 16px;
+      }
+
+      .doc-title {
+        font-size: 20px;
+      }
+
+      .giz-brand {
+        align-items: flex-start;
+        border-right: none;
+        border-top: 2px solid var(--crimson);
+        padding-right: 0;
+        padding-top: 8px;
+        width: 100%;
+      }
+
+      .axis-metrics,
+      .axis-notes-grid,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Stack criteria & dynamic tables cleanly into cards on mobile */
+      table.responsive-cards thead {
+        display: none;
+      }
+
+      table.responsive-cards,
+      table.responsive-cards tbody,
+      table.responsive-cards tr,
+      table.responsive-cards td {
+        display: block;
+        width: 100%;
+      }
+
+      table.responsive-cards tr {
+        border: 1px solid var(--slate-300);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        background: var(--white) !important;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      table.responsive-cards td {
+        border: none;
+        border-bottom: 1px solid var(--slate-200);
+        padding: 9px 12px;
+        text-align: right !important;
+        min-width: 0 !important;
+      }
+
+      table.responsive-cards td:last-child {
+        border-bottom: none;
+      }
+
+      table.responsive-cards td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11.5px;
+        font-weight: 800;
+        color: var(--slate-600);
+        margin-bottom: 4px;
+      }
+
+      .rating-circles {
+        justify-content: flex-start;
+      }
+
+      .score-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+      }
+
+      .meta-table td:first-child {
+        width: 100%;
+        display: block;
+      }
+      .meta-table td {
+        display: block;
+        width: 100%;
+      }
+    }
+
+    /* ================= Print / PDF Styles (A4 Portrait) ================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+
+      body {
+        background: #fff !important;
+        font-size: 11.5px;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      .toolbar,
+      .btn-add,
+      .btn-del-row,
+      .col-action,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+
+      .doc-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .page-card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 0 12px 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page-card:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .axis-block {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 14px;
+      }
+
+      table.official-table {
+        font-size: 11px;
+        border-collapse: collapse !important;
+      }
+
+      table.official-table th,
+      table.official-table td {
+        border: 1px solid #334155 !important;
+        padding: 5px 6px !important;
+      }
+
+      input[type="text"],
+      input[type="date"],
+      textarea,
+      select.form-select {
+        border: none !important;
+        background: transparent !important;
+        padding: 2px 0 !important;
+        font-size: 11px !important;
+        box-shadow: none !important;
+        resize: none !important;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      .score-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+        border: 1px solid #94a3b8;
+      }
+
+      .score-btn.selected {
+        background: var(--crimson) !important;
+        color: #fff !important;
+        border-color: var(--crimson) !important;
+        box-shadow: none !important;
+      }
+
+      .na-btn {
+        font-size: 9.5px;
+        padding: 1px 5px;
+      }
+
+      .na-btn:not(.active) {
+        display: none !important;
+      }
+
+      .axis-summary {
+        padding: 8px 10px;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= Sticky Top Toolbar ================= -->
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="toolbar-status">
+        <span class="progress-pill" id="progressPill">المعايير المقيّمة: 0 / 32</span>
+        <span class="autosave-badge" id="autosaveBadge">✓ تم الحفظ تلقائياً</span>
+      </div>
+
+      <div class="toolbar-controls">
+        <select class="nav-select" id="sectionJump" aria-label="الانتقال السريع إلى قسم">
+          <option value="">الانتقال السريع...</option>
+          <option value="sec-cover">بيانات المؤسسة ومقياس النضج</option>
+          <option value="axis-1">المحور 1: الحوكمة والارتباط المؤسسي</option>
+          <option value="axis-2">المحور 2: جودة المعلومات والأدلة</option>
+          <option value="axis-3">المحور 3: التحليل والتقييم</option>
+          <option value="axis-4">المحور 4: استخدام الأدلة في صنع القرار</option>
+          <option value="axis-5">المحور 5: تحويل القرارات إلى إجراءات</option>
+          <option value="axis-6">المحور 6: الربط بالأداء والموازنة</option>
+          <option value="axis-7">المحور 7: الثقافة المؤسسية والتعلم</option>
+          <option value="axis-8">المحور 8: المتابعة التكيفية والإنذار المبكر</option>
+          <option value="sec-summary">ملخص نتائج التشخيص المؤسسي</option>
+          <option value="sec-plan">تحليل الأسباب الجذرية وخطة التحسين</option>
+        </select>
+
+        <button type="button" class="btn btn-word" id="btnExportWord">📄 تصدير Word (.doc)</button>
+        <button type="button" class="btn btn-print" id="btnPrintPdf">🖨️ طباعة / PDF</button>
+        <button type="button" class="btn btn-json" id="btnExportJson">💾 حفظ JSON</button>
+        <button type="button" class="btn btn-json" id="btnImportJson">📂 استرداد JSON</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" />
+        <button type="button" class="btn btn-danger" id="btnReset">🗑️ تفريغ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Main Form Document ================= -->
+  <main class="doc-container" id="documentRoot">
+
+    <!-- ==================== PAGE 1: COVER & SCALE ==================== -->
+    <section class="page-card" id="sec-cover">
+      <div class="doc-header">
+        <div class="header-titles">
+          <h1 class="doc-title">استمارة التشخيص المؤسسي</h1>
+          <div class="doc-subtitle-ar">مدى ارتباط منظومة المتابعة والتقييم بصنع القرار والسياسات العامة</div>
+          <div class="doc-subtitle-en">Institutional Diagnostic Framework: Monitoring &amp; Evaluation – Decision Making – Public Policies</div>
+        </div>
+        <div class="giz-brand">
+          <div class="giz-logo">giz</div>
+          <div class="giz-text">
+            Deutsche Gesellschaft<br />
+            für Internationale<br />
+            Zusammenarbeit (GIZ) GmbH
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">الغرض من الاستمارة</div>
+        <p>تحديد مستوى نضج العلاقة بين أنظمة المتابعة والتقييم من جهة، وصنع القرار والسياسات العامة والإجراءات التصحيحية من جهة أخرى؛ والكشف عن الفجوات المؤسسية وأسبابها وأولويات تحسينها.</p>
+      </div>
+
+      <h2 class="sub-heading">بيانات المؤسسة والمشاركين</h2>
+      <div class="table-wrap">
+        <table class="official-table meta-table">
+          <tbody>
+            <tr>
+              <td>اسم الجهة</td>
+              <td><input type="text" id="meta_org" data-field="meta_org" placeholder="أدخل اسم الجهة / الوزارة / المؤسسة..." /></td>
+            </tr>
+            <tr>
+              <td>القطاع / البرنامج / الخطة محل التشخيص</td>
+              <td><input type="text" id="meta_sector" data-field="meta_sector" placeholder="أدخل اسم القطاع أو البرنامج أو الخطة..." /></td>
+            </tr>
+            <tr>
+              <td>أسماء المشاركين / مجموعة العمل</td>
+              <td><textarea id="meta_participants" data-field="meta_participants" rows="2" placeholder="أدخل أسماء المشاركين أو أعضاء مجموعة العمل..."></textarea></td>
+            </tr>
+            <tr>
+              <td>تاريخ التقييم</td>
+              <td><input type="date" id="meta_date" data-field="meta_date" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">إرشادات الاستخدام</div>
+        <ul class="guidelines-list">
+          <li>قيّم الوضع الفعلي القائم في المؤسسة، وليس الوضع المرغوب أو المخطط له.</li>
+          <li>اختر درجة واحدة لكل معيار من 1 إلى 5 وفق مقياس النضج أدناه.</li>
+          <li>استند قدر الإمكان إلى أدلة قابلة للتحقق: تقارير، محاضر اجتماعات، قرارات، سجلات تنفيذ التوصيات، قواعد بيانات، أو أمثلة موثقة.</li>
+          <li>إذا لم تتوفر معلومات كافية للحكم على معيار ما، اختر "لا تتوفر أدلة كافية" ولا تفترض درجة.</li>
+          <li>دوّن أمثلة أو ملاحظات مختصرة، ثم حدد أهم الفجوات وأولويات التحسين.</li>
+        </ul>
+      </div>
+
+      <h2 class="sub-heading">مقياس النضج المؤسسي</h2>
+      <div class="table-wrap">
+        <table class="official-table maturity-table">
+          <thead>
+            <tr>
+              <th>الدرجة</th>
+              <th>المستوى</th>
+              <th>الوصف</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>غير موجود</td>
+              <td>لا توجد آليات أو ممارسات مؤسسية واضحة</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>محدود / أولي</td>
+              <td>ممارسات متفرقة وغير منتظمة وتعتمد غالباً على الأفراد</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>متوسط / قيد التطوير</td>
+              <td>آليات وإجراءات موجودة، لكن التطبيق غير مكتمل أو غير متسق</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>متقدم / مؤسسي</td>
+              <td>أنظمة واضحة ومتكاملة ومطبقة بانتظام</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>ناضج / تكيفي</td>
+              <td>تُستخدم الأدلة بصورة منهجية في القرار والتعلم والتكيف المستمر</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== PAGES 2-5: 8 DIAGNOSTIC AXES (RENDERED VIA JS) ==================== -->
+    <div id="axesContainer"></div>
+
+    <!-- ==================== PAGE 6: SUMMARY & PRIORITY GAPS ==================== -->
+    <section class="page-card" id="sec-summary">
+      <div class="section-bar">
+        <span>ملخص نتائج التشخيص المؤسسي</span>
+      </div>
+      <div class="section-note">
+        يستكمل هذا الجدول بعد تقييم المحاور الثمانية (متوسط كل محور = مجموع درجات معاييره الأربعة ÷ 4)
+      </div>
+
+      <div class="table-wrap">
+        <table class="official-table responsive-cards" id="summaryTable">
+          <thead>
+            <tr>
+              <th style="width:42%">المحور</th>
+              <th style="width:18%">مجموع الدرجات (من 20)</th>
+              <th style="width:18%">المتوسط (من 5)</th>
+              <th style="width:22%">أولوية التحسين</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody">
+            <!-- Populated dynamically -->
+          </tbody>
+          <tfoot>
+            <tr class="summary-total-row">
+              <td>إجمالي الدرجات (من 160)</td>
+              <td id="overallTotalCell" style="text-align:center">—</td>
+              <td colspan="2" id="overallRatedCountCell" style="text-align:center; font-size:12px; font-weight:600">0 من 32 معياراً مقيّماً</td>
+            </tr>
+            <tr class="summary-total-row">
+              <td>المتوسط العام (من 5)</td>
+              <td colspan="3" id="overallAvgCell" style="text-align:center; font-size:16px">—</td>
+            </tr>
+            <tr class="summary-total-row">
+              <td>مستوى النضج المؤسسي</td>
+              <td colspan="3" id="overallMaturityCell" style="text-align:center">
+                <span class="maturity-badge badge-empty">لم يُستكمل التقييم بعد</span>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <h2 class="sub-heading">تفسير المتوسط العام</h2>
+      <div class="table-wrap">
+        <table class="official-table" id="interpretationTable">
+          <thead>
+            <tr>
+              <th style="width:22%">المتوسط</th>
+              <th style="width:24%">مستوى النضج</th>
+              <th>الدلالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-band="1">
+              <td style="text-align:center; direction:ltr">1.00 - 1.80</td>
+              <td style="text-align:center; font-weight:700">ضعيف جداً</td>
+              <td>انفصال شبه كامل بين المتابعة والقرار</td>
+            </tr>
+            <tr data-band="2">
+              <td style="text-align:center; direction:ltr">1.81 - 2.60</td>
+              <td style="text-align:center; font-weight:700">ضعيف</td>
+              <td>ممارسات محدودة وغير منتظمة</td>
+            </tr>
+            <tr data-band="3">
+              <td style="text-align:center; direction:ltr">2.61 - 3.40</td>
+              <td style="text-align:center; font-weight:700">متوسط</td>
+              <td>ارتباط جزئي يحتاج إلى تطوير</td>
+            </tr>
+            <tr data-band="4">
+              <td style="text-align:center; direction:ltr">3.41 - 4.20</td>
+              <td style="text-align:center; font-weight:700">متقدم</td>
+              <td>تكامل مؤسسي جيد</td>
+            </tr>
+            <tr data-band="5">
+              <td style="text-align:center; direction:ltr">4.21 - 5.00</td>
+              <td style="text-align:center; font-weight:700">ناضج</td>
+              <td>منظومة متكاملة وتكيفية</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sub-heading">تحديد الفجوات ذات الأولوية</h2>
+      <div class="table-wrap">
+        <table class="official-table responsive-cards" id="priorityGapsTable">
+          <thead>
+            <tr>
+              <th style="width:25%">الفجوة / المشكلة</th>
+              <th style="width:25%">الدليل أو المثال</th>
+              <th style="width:28%">السبب الجذري المحتمل</th>
+              <th style="width:17%">الأولوية (عالية / متوسطة / منخفضة)</th>
+              <th class="col-action" style="width:5%"></th>
+            </tr>
+          </thead>
+          <tbody id="priorityGapsBody"></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-add no-print" id="btnAddGapRow">+ إضافة صف جديد</button>
+    </section>
+
+    <!-- ==================== PAGE 7: ROOT CAUSE & IMPROVEMENT PLAN ==================== -->
+    <section class="page-card" id="sec-plan">
+      <div class="section-bar">
+        <span>تحليل الأسباب الجذرية وخطة التحسين</span>
+      </div>
+
+      <h2 class="sub-heading">أولاً: تحليل الأسباب الجذرية</h2>
+      <p style="margin:0 0 10px; color:var(--slate-700); font-size:13px;">
+        اختر أهم فجوتين أو ثلاث فجوات، وحاولوا التمييز بين الأعراض والأسباب الجذرية. يمكن استخدام أسلوب "لماذا؟" (خمس مرات لماذا 5 Whys) أو مخطط عظمة السمكة.
+      </p>
+      <div class="table-wrap">
+        <table class="official-table responsive-cards" id="rootCauseTable">
+          <thead>
+            <tr>
+              <th style="width:22%">الفجوة المحددة</th>
+              <th style="width:25%">لماذا حدثت؟ (السبب الأول)</th>
+              <th style="width:25%">ما السبب الأعمق؟</th>
+              <th style="width:23%">السبب الجذري المرجح</th>
+              <th class="col-action" style="width:5%"></th>
+            </tr>
+          </thead>
+          <tbody id="rootCauseBody"></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-add no-print" id="btnAddRootRow">+ إضافة صف جديد</button>
+
+      <h2 class="sub-heading">ثانياً: خطة التحسين المؤسسي</h2>
+      <p style="margin:0 0 10px; color:var(--slate-700); font-size:13px;">
+        حوّل نتائج التشخيص إلى إجراءات محددة، مع تعيين مسؤول وموعد ومؤشر للتحقق من الإنجاز.
+      </p>
+      <div class="table-wrap">
+        <table class="official-table responsive-cards" id="improvementPlanTable">
+          <thead>
+            <tr>
+              <th style="width:16%">الفجوة ذات الأولوية</th>
+              <th style="width:20%">الإجراء المقترح</th>
+              <th style="width:14%">المسؤول</th>
+              <th style="width:13%">الإطار الزمني</th>
+              <th style="width:16%">الموارد / الدعم المطلوب</th>
+              <th style="width:16%">مؤشر النجاح</th>
+              <th class="col-action" style="width:5%"></th>
+            </tr>
+          </thead>
+          <tbody id="improvementPlanBody"></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-add no-print" id="btnAddPlanRow">+ إضافة صف جديد</button>
+
+      <h2 class="sub-heading">ثالثاً: التزامات مجموعة العمل</h2>
+      <label class="field-label">أهم ثلاثة إجراءات نوصي بالبدء بها:</label>
+      <div class="numbered-list-inputs">
+        <div class="numbered-row">
+          <span class="num-circle">1</span>
+          <input type="text" data-field="commit_1" placeholder="الإجراء الأول المقترح للبدء به..." />
+        </div>
+        <div class="numbered-row">
+          <span class="num-circle">2</span>
+          <input type="text" data-field="commit_2" placeholder="الإجراء الثاني المقترح للبدء به..." />
+        </div>
+        <div class="numbered-row">
+          <span class="num-circle">3</span>
+          <input type="text" data-field="commit_3" placeholder="الإجراء الثالث المقترح للبدء به..." />
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div>
+          <label class="field-label" for="commit_decision_level">الجهة / المستوى الذي يحتاج إلى اتخاذ قرار:</label>
+          <input type="text" id="commit_decision_level" data-field="commit_decision_level" placeholder="مثال: مكتب الوزير / مجلس الإدارة / لجنة التخطيط..." />
+        </div>
+        <div>
+          <label class="field-label" for="commit_review_date">الموعد المقترح لمراجعة التقدم:</label>
+          <input type="date" id="commit_review_date" data-field="commit_review_date" />
+        </div>
+      </div>
+
+      <div class="info-box" style="margin-top:16px;">
+        <div class="info-box-title">سؤال ختامي للنقاش</div>
+        <p style="margin-bottom:10px; font-weight:700; color:var(--navy-dark);">
+          إذا كانت منظومة المتابعة والتقييم تنتج بيانات دقيقة وتقارير منتظمة، ولكن القرارات الحكومية لا تتغير بناءً على نتائجها، فأين تكمن المشكلة؟ وما التغيير المؤسسي الأكثر أهمية لمعالجتها؟
+        </p>
+        <textarea data-field="closing_discussion" rows="4" placeholder="دوّن خلاصة النقاش والرأي المؤسسي هنا..."></textarea>
+      </div>
+
+      <div>
+        <label class="field-label" for="additional_notes">ملاحظات إضافية:</label>
+        <textarea id="additional_notes" data-field="additional_notes" rows="3" placeholder="أضف أي ملاحظات إضافية أو توصيات ختامية..."></textarea>
+      </div>
+
+      <footer class="doc-footer">
+        استمارة التشخيص المؤسسي للربط بين المتابعة والتقييم وصنع القرار — ورشة تكامل نظم المتابعة مع عمليات اتخاذ القرار وتطبيق تقييم منتصف المدة والتقييم الختامي
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ================= Confirmation Modal (Reset) ================= -->
+  <div class="modal-backdrop no-print" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h3 class="modal-title" id="resetModalTitle">تأكيد تفريغ الاستمارة</h3>
+      <p class="modal-text">هل أنت متأكد من رغبتك في مسح جميع البيانات والدرجات المدخلة في الاستمارة؟ لا يمكن التراجع عن هذا الإجراء ما لم تكن قد حفظت نسخة JSON مسبقاً.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnCancelReset">إلغاء</button>
+        <button type="button" class="btn btn-print" id="btnConfirmReset">نعم، تفريغ الكل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Toast Notification ================= -->
+  <div class="toast no-print" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'giz_institutional_diagnostic_v1';
+
+      // ================= Exact 8 Diagnostic Axes & 32 Criteria =================
+      const AXES_DATA = [
+        {
+          id: 1,
+          title: 'المحور الأول: الحوكمة والارتباط المؤسسي',
+          criteria: [
+            { num: 1, name: 'الارتباط المؤسسي', question: 'هل ترتبط وحدات المتابعة والتقييم بمراكز صنع القرار، وتوجد قنوات رسمية لرفع النتائج؟' },
+            { num: 2, name: 'وضوح الأدوار والمسؤوليات', question: 'هل الأدوار والمسؤوليات بين وحدات المتابعة والوزارات والقيادات محددة ومعتمدة؟' },
+            { num: 3, name: 'التنسيق المؤسسي', question: 'هل توجد آليات منتظمة لتبادل المعلومات والتنسيق بين الجهات المعنية؟' },
+            { num: 4, name: 'المساءلة عن نتائج التقييم', question: 'هل توجد آلية تلزم الجهات بمناقشة النتائج والرد على التوصيات؟' }
+          ]
+        },
+        {
+          id: 2,
+          title: 'المحور الثاني: جودة المعلومات والأدلة',
+          criteria: [
+            { num: 5, name: 'موثوقية البيانات', question: 'هل البيانات دقيقة ومحدثة ويمكن التحقق من مصادرها ومنهجية احتسابها؟' },
+            { num: 6, name: 'تكامل المعلومات', question: 'هل تتكامل قواعد البيانات وأنظمة المعلومات بين الإدارات والجهات ذات الصلة؟' },
+            { num: 7, name: 'توقيت المعلومات', question: 'هل تصل نتائج المتابعة والتقييم إلى صانع القرار في الوقت المناسب؟' },
+            { num: 8, name: 'سهولة الوصول للمعلومات', question: 'هل يستطيع المسؤولون الوصول بسهولة إلى المعلومات والتحليلات التي يحتاجونها؟' }
+          ]
+        },
+        {
+          id: 3,
+          title: 'المحور الثالث: التحليل والتقييم',
+          criteria: [
+            { num: 9, name: 'تحليل الانحرافات', question: 'هل يتم تفسير الفجوة بين المستهدف والمتحقق بدلاً من الاكتفاء بعرضها؟' },
+            { num: 10, name: 'التحليل السببي', question: 'هل يتم تحليل الأسباب الجذرية والعوامل التي أدت إلى النتائج أو الإخفاقات؟' },
+            { num: 11, name: 'تحليل المخاطر', question: 'هل ترتبط نتائج المتابعة بتحليل المخاطر والسيناريوهات المستقبلية؟' },
+            { num: 12, name: 'تقييم النتائج والأثر', question: 'هل يتم قياس النتائج الفعلية والأثر على المستفيدين، وليس الأنشطة والمخرجات فقط؟' }
+          ]
+        },
+        {
+          id: 4,
+          title: 'المحور الرابع: استخدام الأدلة في صنع القرار',
+          criteria: [
+            { num: 13, name: 'استخدام التقارير', question: 'هل تستخدم القيادات نتائج المتابعة والتقييم عند اتخاذ القرارات؟' },
+            { num: 14, name: 'الاستجابة للأدلة', question: 'هل تؤدي نتائج التقييم إلى مراجعة السياسات أو البرامج أو أساليب التنفيذ؟' },
+            { num: 15, name: 'تحليل البدائل', question: 'هل تقدم التقارير خيارات عملية وتوضح آثارها وتكاليفها ومخاطرها؟' },
+            { num: 16, name: 'مشاركة الخبراء في القرار', question: 'هل يشارك مسؤولو وخبراء المتابعة والتقييم في اجتماعات ومناقشات صنع القرار؟' }
+          ]
+        },
+        {
+          id: 5,
+          title: 'المحور الخامس: تحويل القرارات إلى إجراءات',
+          criteria: [
+            { num: 17, name: 'وضوح الإجراءات التصحيحية', question: 'هل تتضمن القرارات إجراءات محددة لمعالجة الانحرافات والمشكلات؟' },
+            { num: 18, name: 'تحديد المسؤوليات', question: 'هل يتم تحديد الجهة أو الشخص المسؤول عن كل إجراء ومخرجاته؟' },
+            { num: 19, name: 'توفير الموارد', question: 'هل تتوفر الموارد المالية والبشرية والصلاحيات اللازمة لتنفيذ الإجراءات؟' },
+            { num: 20, name: 'متابعة تنفيذ القرارات', question: 'هل يوجد نظام لمتابعة تنفيذ القرارات والتوصيات والتحقق من إغلاقها؟' }
+          ]
+        },
+        {
+          id: 6,
+          title: 'المحور السادس: الربط بالأداء والموازنة والسياسات',
+          criteria: [
+            { num: 21, name: 'ربط الموازنة بالأداء', question: 'هل تؤخذ نتائج الأداء في الاعتبار عند إعداد الموازنة أو مراجعتها؟' },
+            { num: 22, name: 'إعادة ترتيب الأولويات', question: 'هل تستخدم النتائج في مراجعة الأولويات الحكومية والقطاعية؟' },
+            { num: 23, name: 'مراجعة السياسات والبرامج', question: 'هل توجد آليات لتعديل السياسات والبرامج بناءً على نتائج التقييم؟' },
+            { num: 24, name: 'إعادة توجيه الموارد', question: 'هل يمكن نقل الموارد من التدخلات الأقل فاعلية إلى التدخلات الأعلى أولوية أو أثراً؟' }
+          ]
+        },
+        {
+          id: 7,
+          title: 'المحور السابع: الثقافة المؤسسية والتعلم',
+          criteria: [
+            { num: 25, name: 'ثقافة التعلم', question: 'هل يُنظر إلى المتابعة والتقييم باعتبارهما أداتين للتعلم والتحسين، وليس الرقابة فقط؟' },
+            { num: 26, name: 'الشفافية', question: 'هل يتم الإبلاغ عن المشكلات والانحرافات بموضوعية دون إخفاء أو تجميل للنتائج؟' },
+            { num: 27, name: 'توثيق الدروس المستفادة', question: 'هل توثق الدروس المستفادة وتستخدم في تصميم الخطط والبرامج اللاحقة؟' },
+            { num: 28, name: 'إدارة التغيير', question: 'هل تمتلك المؤسسة القدرة والاستعداد لتعديل أساليب العمل والسياسات عند الحاجة؟' }
+          ]
+        },
+        {
+          id: 8,
+          title: 'المحور الثامن: المتابعة التكيفية والإنذار المبكر',
+          criteria: [
+            { num: 29, name: 'الإنذار المبكر', question: 'هل تكشف المنظومة عن المخاطر والانحرافات قبل تحولها إلى أزمات؟' },
+            { num: 30, name: 'المراجعة الدورية', question: 'هل تعقد مراجعات دورية للأداء تجمع القيادات والجهات المنفذة ووحدات المتابعة؟' },
+            { num: 31, name: 'التكيف مع التغيرات', question: 'هل يمكن تعديل التدخلات والأولويات استجابة للتغيرات والظروف المستجدة؟' },
+            { num: 32, name: 'التغذية الراجعة', question: 'هل تعود نتائج الإجراءات التصحيحية إلى منظومة المتابعة للتحقق من فعاليتها؟' }
+          ]
+        }
+      ];
+
+      // ================= Application State =================
+      function createInitialState() {
+        const state = {
+          fields: {
+            meta_org: '',
+            meta_sector: '',
+            meta_participants: '',
+            meta_date: '',
+            commit_1: '',
+            commit_2: '',
+            commit_3: '',
+            commit_decision_level: '',
+            commit_review_date: '',
+            closing_discussion: '',
+            additional_notes: ''
+          },
+          scores: {},          // { 1: 3, 2: null, ... }
+          naFlags: {},         // { 1: false, ... }
+          evidence: {},        // { 1: "...", ... }
+          axisNotes: {},       // { 1: { strengths: "", gaps: "" }, ... }
+          axisPriorities: {},  // { 1: { value: "", manual: false }, ... }
+          priorityGaps: [
+            { gap: '', evidence: '', root: '', priority: '' },
+            { gap: '', evidence: '', root: '', priority: '' },
+            { gap: '', evidence: '', root: '', priority: '' },
+            { gap: '', evidence: '', root: '', priority: '' }
+          ],
+          rootCauses: [
+            { gap: '', why1: '', deeper: '', probable: '' },
+            { gap: '', why1: '', deeper: '', probable: '' },
+            { gap: '', why1: '', deeper: '', probable: '' }
+          ],
+          improvementPlan: [
+            { gap: '', action: '', owner: '', timeline: '', resources: '', kpi: '' },
+            { gap: '', action: '', owner: '', timeline: '', resources: '', kpi: '' },
+            { gap: '', action: '', owner: '', timeline: '', resources: '', kpi: '' },
+            { gap: '', action: '', owner: '', timeline: '', resources: '', kpi: '' }
+          ]
+        };
+        for (let i = 1; i <= 32; i++) {
+          state.scores[i] = null;
+          state.naFlags[i] = false;
+          state.evidence[i] = '';
+        }
+        for (let a = 1; a <= 8; a++) {
+          state.axisNotes[a] = { strengths: '', gaps: '' };
+          state.axisPriorities[a] = { value: '', manual: false };
+        }
+        return state;
+      }
+
+      let appState = createInitialState();
+
+      // ================= Utilities =================
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function saveToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          const badge = document.getElementById('autosaveBadge');
+          badge.textContent = '✓ تم الحفظ تلقائياً';
+          badge.style.opacity = '1';
+        } catch (e) {
+          console.warn('LocalStorage save failed:', e);
+        }
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          mergeState(parsed);
+        } catch (e) {
+          console.warn('LocalStorage load failed:', e);
+        }
+      }
+
+      function mergeState(parsed) {
+        const fresh = createInitialState();
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.fields) Object.assign(fresh.fields, parsed.fields);
+          if (parsed.scores) Object.assign(fresh.scores, parsed.scores);
+          if (parsed.naFlags) Object.assign(fresh.naFlags, parsed.naFlags);
+          if (parsed.evidence) Object.assign(fresh.evidence, parsed.evidence);
+          if (parsed.axisNotes) {
+            for (let a = 1; a <= 8; a++) {
+              if (parsed.axisNotes[a]) Object.assign(fresh.axisNotes[a], parsed.axisNotes[a]);
+            }
+          }
+          if (parsed.axisPriorities) {
+            for (let a = 1; a <= 8; a++) {
+              if (parsed.axisPriorities[a]) Object.assign(fresh.axisPriorities[a], parsed.axisPriorities[a]);
+            }
+          }
+          if (Array.isArray(parsed.priorityGaps) && parsed.priorityGaps.length > 0) {
+            fresh.priorityGaps = parsed.priorityGaps;
+          }
+          if (Array.isArray(parsed.rootCauses) && parsed.rootCauses.length > 0) {
+            fresh.rootCauses = parsed.rootCauses;
+          }
+          if (Array.isArray(parsed.improvementPlan) && parsed.improvementPlan.length > 0) {
+            fresh.improvementPlan = parsed.improvementPlan;
+          }
+        }
+        appState = fresh;
+      }
+
+      // ================= Render 8 Axes (2 Axes per Page Card for clean A4 print) =================
+      function renderAxes() {
+        const container = document.getElementById('axesContainer');
+        container.innerHTML = '';
+
+        for (let p = 0; p < AXES_DATA.length; p += 2) {
+          const pageCard = document.createElement('section');
+          pageCard.className = 'page-card';
+
+          const pair = AXES_DATA.slice(p, p + 2);
+          pair.forEach(axis => {
+            const axisBlock = document.createElement('div');
+            axisBlock.className = 'axis-block';
+            axisBlock.id = `axis-${axis.id}`;
+
+            let rowsHtml = '';
+            axis.criteria.forEach(c => {
+              const score = appState.scores[c.num];
+              const isNa = !!appState.naFlags[c.num];
+              const ev = appState.evidence[c.num] || '';
+
+              let circlesHtml = '';
+              for (let v = 1; v <= 5; v++) {
+                const selClass = score === v ? 'selected' : '';
+                circlesHtml += `<button type="button" class="score-btn ${selClass}" data-criterion="${c.num}" data-val="${v}" aria-label="الدرجة ${v}">${v}</button>`;
+              }
+
+              rowsHtml += `
+                <tr>
+                  <td class="criterion-name" data-label="المعيار التشخيصي">${c.num}. ${c.name}</td>
+                  <td class="criterion-q" data-label="السؤال التشخيصي">${c.question}</td>
+                  <td class="rating-cell" data-label="الدرجة (1-5) (ضع دائرة)">
+                    <div class="rating-circles">${circlesHtml}</div>
+                    <button type="button" class="na-btn ${isNa ? 'active' : ''}" data-na-criterion="${c.num}">لا تتوفر أدلة كافية</button>
+                  </td>
+                  <td data-label="الأدلة / الملاحظات">
+                    <textarea data-evidence="${c.num}" rows="2" placeholder="دوّن الدليل أو المثال الموثق...">${escapeHtml(ev)}</textarea>
+                  </td>
+                </tr>
+              `;
+            });
+
+            axisBlock.innerHTML = `
+              <div class="section-bar">
+                <span>${axis.title}</span>
+              </div>
+              <div class="section-note">
+                يرجى اختيار درجة واحدة لكل معيار، ثم تدوين الدليل أو المثال الذي يدعم التقييم
+              </div>
+              <div class="table-wrap">
+                <table class="official-table responsive-cards">
+                  <thead>
+                    <tr>
+                      <th style="width:19%">المعيار التشخيصي</th>
+                      <th style="width:31%">السؤال التشخيصي</th>
+                      <th style="width:22%">الدرجة (1-5)<br /><small style="font-weight:600">(ضع دائرة)</small></th>
+                      <th style="width:28%">الأدلة / الملاحظات</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+              <div class="axis-summary">
+                <div class="axis-summary-title">
+                  <span>ملخص المحور</span>
+                </div>
+                <div class="axis-metrics">
+                  <div class="metric-card">
+                    <span class="metric-label">مجموع درجات المعايير (من 20)</span>
+                    <span class="metric-value" id="axisSum_${axis.id}">—</span>
+                  </div>
+                  <div class="metric-card">
+                    <div>
+                      <span class="metric-label">متوسط المحور (المجموع ÷ 4)</span>
+                      <span class="metric-note" id="axisNote_${axis.id}"></span>
+                    </div>
+                    <span class="metric-value" id="axisAvg_${axis.id}">—</span>
+                  </div>
+                </div>
+                <div class="axis-notes-grid">
+                  <div>
+                    <label class="field-label">أبرز نقاط القوة في هذا المحور:</label>
+                    <textarea data-axis-strength="${axis.id}" rows="2" placeholder="اذكر أبرز نقاط القوة...">${escapeHtml(appState.axisNotes[axis.id].strengths)}</textarea>
+                  </div>
+                  <div>
+                    <label class="field-label">أهم الفجوات أو التحديات:</label>
+                    <textarea data-axis-gap="${axis.id}" rows="2" placeholder="اذكر أهم الفجوات أو التحديات...">${escapeHtml(appState.axisNotes[axis.id].gaps)}</textarea>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            pageCard.appendChild(axisBlock);
+          });
+
+          container.appendChild(pageCard);
+        }
+      }
+
+      // ================= Render Summary Table Rows =================
+      function renderSummaryTableStructure() {
+        const tbody = document.getElementById('summaryTableBody');
+        tbody.innerHTML = '';
+
+        AXES_DATA.forEach(axis => {
+          const prioObj = appState.axisPriorities[axis.id] || { value: '', manual: false };
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td data-label="المحور" style="font-weight:700; color:var(--navy)">${axis.title}</td>
+            <td data-label="مجموع الدرجات (من 20)" id="sumTblTotal_${axis.id}" style="text-align:center; font-weight:800">—</td>
+            <td data-label="المتوسط (من 5)" id="sumTblAvg_${axis.id}" style="text-align:center; font-weight:800">—</td>
+            <td data-label="أولوية التحسين">
+              <select class="form-select" data-axis-priority="${axis.id}">
+                <option value="" ${prioObj.value === '' ? 'selected' : ''}>— اختر الأولوية —</option>
+                <option value="عالية" ${prioObj.value === 'عالية' ? 'selected' : ''}>عالية</option>
+                <option value="متوسطة" ${prioObj.value === 'متوسطة' ? 'selected' : ''}>متوسطة</option>
+                <option value="منخفضة" ${prioObj.value === 'منخفضة' ? 'selected' : ''}>منخفضة</option>
+              </select>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // ================= Render Dynamic Tables (Pages 6 & 7) =================
+      function renderPriorityGaps() {
+        const tbody = document.getElementById('priorityGapsBody');
+        tbody.innerHTML = '';
+        appState.priorityGaps.forEach((row, idx) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td data-label="الفجوة / المشكلة"><textarea rows="2" data-dyn="priorityGaps" data-idx="${idx}" data-key="gap" placeholder="وصف الفجوة...">${escapeHtml(row.gap)}</textarea></td>
+            <td data-label="الدليل أو المثال"><textarea rows="2" data-dyn="priorityGaps" data-idx="${idx}" data-key="evidence" placeholder="الدليل أو المثال...">${escapeHtml(row.evidence)}</textarea></td>
+            <td data-label="السبب الجذري المحتمل"><textarea rows="2" data-dyn="priorityGaps" data-idx="${idx}" data-key="root" placeholder="السبب المحتمل...">${escapeHtml(row.root)}</textarea></td>
+            <td data-label="الأولوية">
+              <select class="form-select" data-dyn="priorityGaps" data-idx="${idx}" data-key="priority">
+                <option value="" ${row.priority === '' ? 'selected' : ''}>— اختر —</option>
+                <option value="عالية" ${row.priority === 'عالية' ? 'selected' : ''}>عالية</option>
+                <option value="متوسطة" ${row.priority === 'متوسطة' ? 'selected' : ''}>متوسطة</option>
+                <option value="منخفضة" ${row.priority === 'منخفضة' ? 'selected' : ''}>منخفضة</option>
+              </select>
+            </td>
+            <td class="col-action" style="text-align:center; vertical-align:middle">
+              <button type="button" class="btn-del-row" data-del="priorityGaps" data-idx="${idx}" title="حذف الصف">×</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderRootCauses() {
+        const tbody = document.getElementById('rootCauseBody');
+        tbody.innerHTML = '';
+        appState.rootCauses.forEach((row, idx) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td data-label="الفجوة المحددة"><textarea rows="2" data-dyn="rootCauses" data-idx="${idx}" data-key="gap" placeholder="الفجوة...">${escapeHtml(row.gap)}</textarea></td>
+            <td data-label="لماذا حدثت؟ (السبب الأول)"><textarea rows="2" data-dyn="rootCauses" data-idx="${idx}" data-key="why1" placeholder="السبب الأول...">${escapeHtml(row.why1)}</textarea></td>
+            <td data-label="ما السبب الأعمق؟"><textarea rows="2" data-dyn="rootCauses" data-idx="${idx}" data-key="deeper" placeholder="السبب الأعمق...">${escapeHtml(row.deeper)}</textarea></td>
+            <td data-label="السبب الجذري المرجح"><textarea rows="2" data-dyn="rootCauses" data-idx="${idx}" data-key="probable" placeholder="السبب الجذري المرجح...">${escapeHtml(row.probable)}</textarea></td>
+            <td class="col-action" style="text-align:center; vertical-align:middle">
+              <button type="button" class="btn-del-row" data-del="rootCauses" data-idx="${idx}" title="حذف الصف">×</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderImprovementPlan() {
+        const tbody = document.getElementById('improvementPlanBody');
+        tbody.innerHTML = '';
+        appState.improvementPlan.forEach((row, idx) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td data-label="الفجوة ذات الأولوية"><textarea rows="2" data-dyn="improvementPlan" data-idx="${idx}" data-key="gap" placeholder="الفجوة...">${escapeHtml(row.gap)}</textarea></td>
+            <td data-label="الإجراء المقترح"><textarea rows="2" data-dyn="improvementPlan" data-idx="${idx}" data-key="action" placeholder="الإجراء...">${escapeHtml(row.action)}</textarea></td>
+            <td data-label="المسؤول"><input type="text" data-dyn="improvementPlan" data-idx="${idx}" data-key="owner" value="${escapeHtml(row.owner)}" placeholder="المسؤول..." /></td>
+            <td data-label="الإطار الزمني"><input type="text" data-dyn="improvementPlan" data-idx="${idx}" data-key="timeline" value="${escapeHtml(row.timeline)}" placeholder="مثال: Q2 2026" /></td>
+            <td data-label="الموارد / الدعم المطلوب"><textarea rows="2" data-dyn="improvementPlan" data-idx="${idx}" data-key="resources" placeholder="الموارد المطلوبة...">${escapeHtml(row.resources)}</textarea></td>
+            <td data-label="مؤشر النجاح"><textarea rows="2" data-dyn="improvementPlan" data-idx="${idx}" data-key="kpi" placeholder="مؤشر التحقق...">${escapeHtml(row.kpi)}</textarea></td>
+            <td class="col-action" style="text-align:center; vertical-align:middle">
+              <button type="button" class="btn-del-row" data-del="improvementPlan" data-idx="${idx}" title="حذف الصف">×</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // ================= Sync Static Fields =================
+      function syncStaticFieldsToUI() {
+        document.querySelectorAll('[data-field]').forEach(el => {
+          const key = el.getAttribute('data-field');
+          if (key in appState.fields) {
+            el.value = appState.fields[key] || '';
+          }
+        });
+      }
+
+      // ================= Calculations & Formulas =================
+      function getMaturityInfo(avg) {
+        if (avg === null || isNaN(avg)) {
+          return { band: 0, level: 'لم يُستكمل التقييم بعد', desc: '', badgeClass: 'badge-empty' };
+        }
+        if (avg <= 1.80) return { band: 1, level: 'ضعيف جداً', desc: 'انفصال شبه كامل بين المتابعة والقرار', badgeClass: 'badge-very-weak' };
+        if (avg <= 2.60) return { band: 2, level: 'ضعيف', desc: 'ممارسات محدودة وغير منتظمة', badgeClass: 'badge-weak' };
+        if (avg <= 3.40) return { band: 3, level: 'متوسط', desc: 'ارتباط جزئي يحتاج إلى تطوير', badgeClass: 'badge-medium' };
+        if (avg <= 4.20) return { band: 4, level: 'متقدم', desc: 'تكامل مؤسسي جيد', badgeClass: 'badge-advanced' };
+        return { band: 5, level: 'ناضج', desc: 'منظومة متكاملة وتكيفية', badgeClass: 'badge-mature' };
+      }
+
+      function calculateAll() {
+        let grandTotal = 0;
+        let grandScoredCount = 0;
+        let grandNaCount = 0;
+
+        AXES_DATA.forEach(axis => {
+          let axisSum = 0;
+          let axisScored = 0;
+          let axisNa = 0;
+
+          axis.criteria.forEach(c => {
+            const s = appState.scores[c.num];
+            const na = !!appState.naFlags[c.num];
+            if (na) {
+              axisNa++;
+              grandNaCount++;
+            } else if (typeof s === 'number' && s >= 1 && s <= 5) {
+              axisSum += s;
+              axisScored++;
+              grandTotal += s;
+              grandScoredCount++;
+            }
+          });
+
+          const sumEl = document.getElementById(`axisSum_${axis.id}`);
+          const avgEl = document.getElementById(`axisAvg_${axis.id}`);
+          const noteEl = document.getElementById(`axisNote_${axis.id}`);
+          const tblTotalEl = document.getElementById(`sumTblTotal_${axis.id}`);
+          const tblAvgEl = document.getElementById(`sumTblAvg_${axis.id}`);
+          const prioSelect = document.querySelector(`[data-axis-priority="${axis.id}"]`);
+
+          let axisAvg = null;
+          if (axisScored > 0) {
+            const divisor = axisNa > 0 ? axisScored : 4;
+            axisAvg = axisSum / (axisScored < 4 && axisNa === 0 ? axisScored : divisor);
+            // Note: If all 4 are scored, divisor is 4. If some are N/A, divide by scored count.
+            const exactAvg = axisSum / axisScored;
+            axisAvg = exactAvg;
+
+            sumEl.textContent = axisSum;
+            avgEl.textContent = axisAvg.toFixed(2);
+            tblTotalEl.textContent = axisSum;
+            tblAvgEl.textContent = axisAvg.toFixed(2);
+
+            if (axisNa > 0 || axisScored < 4) {
+              noteEl.textContent = `(بناءً على ${axisScored} معايير مقيّمة)`;
+            } else {
+              noteEl.textContent = '';
+            }
+
+            // Auto-suggest priority unless manually overridden
+            if (!appState.axisPriorities[axis.id].manual) {
+              let suggested = 'منخفضة';
+              if (axisAvg <= 2.60) suggested = 'عالية';
+              else if (axisAvg <= 3.40) suggested = 'متوسطة';
+              appState.axisPriorities[axis.id].value = suggested;
+              if (prioSelect) prioSelect.value = suggested;
+            }
+          } else {
+            sumEl.textContent = '—';
+            avgEl.textContent = '—';
+            tblTotalEl.textContent = '—';
+            tblAvgEl.textContent = '—';
+            noteEl.textContent = axisNa > 0 ? '(لا تتوفر أدلة كافية)' : '';
+            if (!appState.axisPriorities[axis.id].manual) {
+              appState.axisPriorities[axis.id].value = '';
+              if (prioSelect) prioSelect.value = '';
+            }
+          }
+        });
+
+        // Overall Progress & Totals
+        const evaluatedCount = grandScoredCount + grandNaCount;
+        document.getElementById('progressPill').textContent = `المعايير المقيّمة: ${evaluatedCount} / 32`;
+
+        const overallTotalCell = document.getElementById('overallTotalCell');
+        const overallRatedCountCell = document.getElementById('overallRatedCountCell');
+        const overallAvgCell = document.getElementById('overallAvgCell');
+        const overallMaturityCell = document.getElementById('overallMaturityCell');
+
+        let overallAvg = null;
+        if (grandScoredCount > 0) {
+          overallAvg = grandTotal / grandScoredCount;
+          overallTotalCell.textContent = grandTotal;
+          overallRatedCountCell.textContent = grandNaCount > 0
+            ? `${grandScoredCount} مقيّمة + ${grandNaCount} بدون أدلة كافية`
+            : `${grandScoredCount} من 32 معياراً مقيّماً`;
+          overallAvgCell.textContent = overallAvg.toFixed(2);
+        } else {
+          overallTotalCell.textContent = '—';
+          overallRatedCountCell.textContent = `${evaluatedCount} من 32 معياراً مقيّماً`;
+          overallAvgCell.textContent = '—';
+        }
+
+        const maturity = getMaturityInfo(overallAvg);
+        overallMaturityCell.innerHTML = overallAvg !== null
+          ? `<span class="maturity-badge ${maturity.badgeClass}">${maturity.level} — ${maturity.desc}</span>`
+          : `<span class="maturity-badge badge-empty">${maturity.level}</span>`;
+
+        // Highlight matching row in Interpretation Table
+        document.querySelectorAll('#interpretationTable tbody tr').forEach(tr => {
+          const band = Number(tr.getAttribute('data-band'));
+          tr.classList.toggle('maturity-highlight', band === maturity.band);
+        });
+      }
+
+      // ================= Event Delegation =================
+      function bindEvents() {
+        // Static fields
+        document.addEventListener('input', e => {
+          const target = e.target;
+
+          if (target.matches('[data-field]')) {
+            appState.fields[target.getAttribute('data-field')] = target.value;
+            saveToStorage();
+            return;
+          }
+
+          if (target.matches('[data-evidence]')) {
+            const num = Number(target.getAttribute('data-evidence'));
+            appState.evidence[num] = target.value;
+            saveToStorage();
+            return;
+          }
+
+          if (target.matches('[data-axis-strength]')) {
+            const id = Number(target.getAttribute('data-axis-strength'));
+            appState.axisNotes[id].strengths = target.value;
+            saveToStorage();
+            return;
+          }
+
+          if (target.matches('[data-axis-gap]')) {
+            const id = Number(target.getAttribute('data-axis-gap'));
+            appState.axisNotes[id].gaps = target.value;
+            saveToStorage();
+            return;
+          }
+
+          if (target.matches('[data-dyn]')) {
+            const listName = target.getAttribute('data-dyn');
+            const idx = Number(target.getAttribute('data-idx'));
+            const key = target.getAttribute('data-key');
+            if (appState[listName] && appState[listName][idx]) {
+              appState[listName][idx][key] = target.value;
+              saveToStorage();
+            }
+          }
+        });
+
+        // Select changes
+        document.addEventListener('change', e => {
+          const target = e.target;
+
+          if (target.matches('[data-axis-priority]')) {
+            const id = Number(target.getAttribute('data-axis-priority'));
+            appState.axisPriorities[id] = { value: target.value, manual: true };
+            saveToStorage();
+            return;
+          }
+
+          if (target.matches('select[data-dyn]')) {
+            const listName = target.getAttribute('data-dyn');
+            const idx = Number(target.getAttribute('data-idx'));
+            const key = target.getAttribute('data-key');
+            if (appState[listName] && appState[listName][idx]) {
+              appState[listName][idx][key] = target.value;
+              saveToStorage();
+            }
+          }
+        });
+
+        // Click events (Ratings, N/A, Delete Row)
+        document.addEventListener('click', e => {
+          const scoreBtn = e.target.closest('.score-btn');
+          if (scoreBtn) {
+            const num = Number(scoreBtn.getAttribute('data-criterion'));
+            const val = Number(scoreBtn.getAttribute('data-val'));
+            // Toggle off if already selected
+            if (appState.scores[num] === val) {
+              appState.scores[num] = null;
+            } else {
+              appState.scores[num] = val;
+              appState.naFlags[num] = false;
+            }
+            updateCriterionUI(num);
+            calculateAll();
+            saveToStorage();
+            return;
+          }
+
+          const naBtn = e.target.closest('.na-btn');
+          if (naBtn) {
+            const num = Number(naBtn.getAttribute('data-na-criterion'));
+            appState.naFlags[num] = !appState.naFlags[num];
+            if (appState.naFlags[num]) {
+              appState.scores[num] = null;
+            }
+            updateCriterionUI(num);
+            calculateAll();
+            saveToStorage();
+            return;
+          }
+
+          const delBtn = e.target.closest('.btn-del-row');
+          if (delBtn) {
+            const listName = delBtn.getAttribute('data-del');
+            const idx = Number(delBtn.getAttribute('data-idx'));
+            if (appState[listName].length > 1) {
+              appState[listName].splice(idx, 1);
+            } else {
+              // Keep at least 1 empty row
+              Object.keys(appState[listName][0]).forEach(k => appState[listName][0][k] = '');
+            }
+            if (listName === 'priorityGaps') renderPriorityGaps();
+            if (listName === 'rootCauses') renderRootCauses();
+            if (listName === 'improvementPlan') renderImprovementPlan();
+            saveToStorage();
+          }
+        });
+
+        // Add row buttons
+        document.getElementById('btnAddGapRow').addEventListener('click', () => {
+          appState.priorityGaps.push({ gap: '', evidence: '', root: '', priority: '' });
+          renderPriorityGaps();
+          saveToStorage();
+        });
+
+        document.getElementById('btnAddRootRow').addEventListener('click', () => {
+          appState.rootCauses.push({ gap: '', why1: '', deeper: '', probable: '' });
+          renderRootCauses();
+          saveToStorage();
+        });
+
+        document.getElementById('btnAddPlanRow').addEventListener('click', () => {
+          appState.improvementPlan.push({ gap: '', action: '', owner: '', timeline: '', resources: '', kpi: '' });
+          renderImprovementPlan();
+          saveToStorage();
+        });
+
+        // Section jump
+        document.getElementById('sectionJump').addEventListener('change', e => {
+          const id = e.target.value;
+          if (id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            e.target.value = '';
+          }
+        });
+
+        // Print / PDF
+        document.getElementById('btnPrintPdf').addEventListener('click', () => {
+          window.print();
+        });
+
+        // Export JSON
+        document.getElementById('btnExportJson').addEventListener('click', exportJson);
+
+        // Import JSON
+        const fileInput = document.getElementById('jsonFileInput');
+        document.getElementById('btnImportJson').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', importJson);
+
+        // Export Word
+        document.getElementById('btnExportWord').addEventListener('click', exportToWord);
+
+        // Reset modal
+        const resetModal = document.getElementById('resetModal');
+        document.getElementById('btnReset').addEventListener('click', () => resetModal.classList.add('open'));
+        document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('open'));
+        resetModal.addEventListener('click', e => {
+          if (e.target === resetModal) resetModal.classList.remove('open');
+        });
+        document.getElementById('btnConfirmReset').addEventListener('click', () => {
+          appState = createInitialState();
+          localStorage.removeItem(STORAGE_KEY);
+          fullRender();
+          resetModal.classList.remove('open');
+          showToast('تم تفريغ الاستمارة بنجاح');
+        });
+      }
+
+      function updateCriterionUI(num) {
+        const score = appState.scores[num];
+        const isNa = !!appState.naFlags[num];
+        document.querySelectorAll(`.score-btn[data-criterion="${num}"]`).forEach(btn => {
+          const v = Number(btn.getAttribute('data-val'));
+          btn.classList.toggle('selected', score === v);
+        });
+        const naBtn = document.querySelector(`.na-btn[data-na-criterion="${num}"]`);
+        if (naBtn) naBtn.classList.toggle('active', isNa);
+      }
+
+      // ================= JSON Export & Import =================
+      function getDateStamp() {
+        const d = appState.fields.meta_date || new Date().toISOString().slice(0, 10);
+        return d.replace(/[^0-9-]/g, '');
+      }
+
+      function exportJson() {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `استمارة_التشخيص_المؤسسي_${getDateStamp()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم حفظ ملف البيانات (JSON) بنجاح');
+      }
+
+      function importJson(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            mergeState(parsed);
+            saveToStorage();
+            fullRender();
+            showToast('تم استرداد البيانات بنجاح');
+          } catch (err) {
+            showToast('خطأ: ملف JSON غير صالح');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      // ================= Word (.doc) Export =================
+      function nl2br(text) {
+        return escapeHtml(text || '').replace(/\n/g, '<br/>');
+      }
+
+      function exportToWord() {
+        // Compute fresh stats
+        let grandTotal = 0;
+        let grandScored = 0;
+        let grandNa = 0;
+        const axisStats = {};
+
+        AXES_DATA.forEach(axis => {
+          let sum = 0, scored = 0, na = 0;
+          axis.criteria.forEach(c => {
+            if (appState.naFlags[c.num]) { na++; grandNa++; }
+            else if (typeof appState.scores[c.num] === 'number') {
+              sum += appState.scores[c.num];
+              scored++;
+              grandTotal += appState.scores[c.num];
+              grandScored++;
+            }
+          });
+          axisStats[axis.id] = {
+            sum,
+            scored,
+            na,
+            avg: scored > 0 ? (sum / scored).toFixed(2) : '—'
+          };
+        });
+
+        const overallAvg = grandScored > 0 ? (grandTotal / grandScored) : null;
+        const maturity = getMaturityInfo(overallAvg);
+
+        let axesWordHtml = '';
+        AXES_DATA.forEach(axis => {
+          const st = axisStats[axis.id];
+          let rows = '';
+          axis.criteria.forEach(c => {
+            const s = appState.scores[c.num];
+            const isNa = !!appState.naFlags[c.num];
+            let scoreDisplay = '';
+            if (isNa) {
+              scoreDisplay = '<span style="color:#b45309; font-weight:bold;">لا تتوفر أدلة كافية</span>';
+            } else {
+              const nums = [1, 2, 3, 4, 5].map(v => {
+                if (s === v) {
+                  return `<span style="background:#c8102e; color:#ffffff; font-weight:bold; padding:1px 6px; border:1px solid #c8102e;">[ ${v} ]</span>`;
+                }
+                return `<span style="color:#666666; padding:0 3px;">${v}</span>`;
+              }).join(' ');
+              scoreDisplay = `<div style="direction:ltr; text-align:center;">${nums}</div>`;
+            }
+
+            rows += `
+              <tr>
+                <td style="border:1px solid #333; padding:6px; font-weight:bold; color:#1b365d;">${c.num}. ${escapeHtml(c.name)}</td>
+                <td style="border:1px solid #333; padding:6px;">${escapeHtml(c.question)}</td>
+                <td style="border:1px solid #333; padding:6px; text-align:center;">${scoreDisplay}</td>
+                <td style="border:1px solid #333; padding:6px;">${nl2br(appState.evidence[c.num])}</td>
+              </tr>
+            `;
+          });
+
+          axesWordHtml += `
+            <div style="margin-top:16px; page-break-inside:avoid;">
+              <div style="background:#1b365d; color:#ffffff; padding:7px 10px; font-weight:bold; font-size:13pt; border-right:5px solid #c8102e;">
+                ${escapeHtml(axis.title)}
+              </div>
+              <div style="background:#e8eef5; color:#122644; padding:5px 10px; font-size:9.5pt; border:1px solid #333; border-top:none;">
+                يرجى اختيار درجة واحدة لكل معيار، ثم تدوين الدليل أو المثال الذي يدعم التقييم
+              </div>
+              <table style="width:100%; border-collapse:collapse; font-size:10pt;">
+                <thead>
+                  <tr style="background:#f1f5f9;">
+                    <th style="border:1px solid #333; padding:6px; width:19%;">المعيار التشخيصي</th>
+                    <th style="border:1px solid #333; padding:6px; width:31%;">السؤال التشخيصي</th>
+                    <th style="border:1px solid #333; padding:6px; width:22%;">الدرجة (1-5)</th>
+                    <th style="border:1px solid #333; padding:6px; width:28%;">الأدلة / الملاحظات</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+              <table style="width:100%; border-collapse:collapse; font-size:10pt; margin-top:-1px; background:#f8fafc;">
+                <tr>
+                  <td style="border:1px solid #333; padding:6px; width:50%; font-weight:bold;">مجموع درجات المعايير (من 20): <span style="color:#1b365d;">${st.scored > 0 ? st.sum : '—'}</span></td>
+                  <td style="border:1px solid #333; padding:6px; width:50%; font-weight:bold;">متوسط المحور (المجموع ÷ 4): <span style="color:#1b365d;">${st.avg}</span> ${st.na > 0 ? `<small>(بناءً على ${st.scored} معايير مقيّمة)</small>` : ''}</td>
+                </tr>
+                <tr>
+                  <td style="border:1px solid #333; padding:6px;"><strong>أبرز نقاط القوة في هذا المحور:</strong><br/>${nl2br(appState.axisNotes[axis.id].strengths)}</td>
+                  <td style="border:1px solid #333; padding:6px;"><strong>أهم الفجوات أو التحديات:</strong><br/>${nl2br(appState.axisNotes[axis.id].gaps)}</td>
+                </tr>
+              </table>
+            </div>
+          `;
+        });
+
+        // Summary rows
+        let summaryRows = '';
+        AXES_DATA.forEach(axis => {
+          const st = axisStats[axis.id];
+          const prio = appState.axisPriorities[axis.id]?.value || '—';
+          summaryRows += `
+            <tr>
+              <td style="border:1px solid #333; padding:6px; font-weight:bold;">${escapeHtml(axis.title)}</td>
+              <td style="border:1px solid #333; padding:6px; text-align:center;">${st.scored > 0 ? st.sum : '—'}</td>
+              <td style="border:1px solid #333; padding:6px; text-align:center;">${st.avg}</td>
+              <td style="border:1px solid #333; padding:6px; text-align:center;">${escapeHtml(prio)}</td>
+            </tr>
+          `;
+        });
+
+        // Dynamic tables
+        const gapsRows = appState.priorityGaps.map(r => `
+          <tr>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.gap)}</td>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.evidence)}</td>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.root)}</td>
+            <td style="border:1px solid #333; padding:6px; text-align:center;">${escapeHtml(r.priority)}</td>
+          </tr>
+        `).join('');
+
+        const rootRows = appState.rootCauses.map(r => `
+          <tr>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.gap)}</td>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.why1)}</td>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.deeper)}</td>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.probable)}</td>
+          </tr>
+        `).join('');
+
+        const planRows = appState.improvementPlan.map(r => `
+          <tr>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.gap)}</td>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.action)}</td>
+            <td style="border:1px solid #333; padding:6px;">${escapeHtml(r.owner)}</td>
+            <td style="border:1px solid #333; padding:6px;">${escapeHtml(r.timeline)}</td>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.resources)}</td>
+            <td style="border:1px solid #333; padding:6px;">${nl2br(r.kpi)}</td>
+          </tr>
+        `).join('');
+
+        const wordDoc = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40"
+      lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>استمارة التشخيص المؤسسي - GIZ</title>
+  <style>
+    @page { size: A4 portrait; margin: 1.5cm; }
+    body { font-family: Arial, 'Cairo', Tahoma, sans-serif; direction: rtl; text-align: right; color: #1e293b; font-size: 10.5pt; line-height: 1.5; }
+    table { border-collapse: collapse; width: 100%; }
+    h1, h2, h3 { color: #1b365d; }
+  </style>
+</head>
+<body>
+  <table style="border:none; border-bottom:3px solid #1b365d; margin-bottom:14px;">
+    <tr>
+      <td style="border:none; width:72%; vertical-align:top;">
+        <div style="font-size:18pt; font-weight:bold; color:#1b365d;">استمارة التشخيص المؤسسي</div>
+        <div style="font-size:12pt; font-weight:bold; color:#c8102e;">مدى ارتباط منظومة المتابعة والتقييم بصنع القرار والسياسات العامة</div>
+        <div style="font-size:9pt; color:#475569; direction:ltr; text-align:right;">Institutional Diagnostic Framework: Monitoring &amp; Evaluation – Decision Making – Public Policies</div>
+      </td>
+      <td style="border:none; width:28%; text-align:left; direction:ltr; vertical-align:top; border-right:3px solid #c8102e; padding-right:8px;">
+        <div style="font-size:20pt; font-weight:bold; color:#c8102e;">giz</div>
+        <div style="font-size:7.5pt; color:#334155;">Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH</div>
+      </td>
+    </tr>
+  </table>
+
+  <div style="background:#f8fafc; border:1px solid #cbd5e1; border-right:4px solid #1b365d; padding:8px 12px; margin-bottom:12px;">
+    <strong style="color:#1b365d;">الغرض من الاستمارة:</strong><br/>
+    تحديد مستوى نضج العلاقة بين أنظمة المتابعة والتقييم من جهة، وصنع القرار والسياسات العامة والإجراءات التصحيحية من جهة أخرى؛ والكشف عن الفجوات المؤسسية وأسبابها وأولويات تحسينها.
+  </div>
+
+  <h3 style="margin:10px 0 6px;">بيانات المؤسسة والمشاركين</h3>
+  <table style="margin-bottom:12px;">
+    <tr><td style="border:1px solid #333; padding:6px; width:30%; background:#f1f5f9; font-weight:bold;">اسم الجهة</td><td style="border:1px solid #333; padding:6px;">${escapeHtml(appState.fields.meta_org)}</td></tr>
+    <tr><td style="border:1px solid #333; padding:6px; background:#f1f5f9; font-weight:bold;">القطاع / البرنامج / الخطة محل التشخيص</td><td style="border:1px solid #333; padding:6px;">${escapeHtml(appState.fields.meta_sector)}</td></tr>
+    <tr><td style="border:1px solid #333; padding:6px; background:#f1f5f9; font-weight:bold;">أسماء المشاركين / مجموعة العمل</td><td style="border:1px solid #333; padding:6px;">${nl2br(appState.fields.meta_participants)}</td></tr>
+    <tr><td style="border:1px solid #333; padding:6px; background:#f1f5f9; font-weight:bold;">تاريخ التقييم</td><td style="border:1px solid #333; padding:6px;">${escapeHtml(appState.fields.meta_date)}</td></tr>
+  </table>
+
+  <h3 style="margin:10px 0 6px;">مقياس النضج المؤسسي</h3>
+  <table style="margin-bottom:14px; font-size:9.5pt;">
+    <thead>
+      <tr style="background:#f1f5f9;">
+        <th style="border:1px solid #333; padding:5px; width:10%;">الدرجة</th>
+        <th style="border:1px solid #333; padding:5px; width:25%;">المستوى</th>
+        <th style="border:1px solid #333; padding:5px;">الوصف</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="border:1px solid #333; padding:5px; text-align:center; font-weight:bold;">1</td><td style="border:1px solid #333; padding:5px; font-weight:bold;">غير موجود</td><td style="border:1px solid #333; padding:5px;">لا توجد آليات أو ممارسات مؤسسية واضحة</td></tr>
+      <tr><td style="border:1px solid #333; padding:5px; text-align:center; font-weight:bold;">2</td><td style="border:1px solid #333; padding:5px; font-weight:bold;">محدود / أولي</td><td style="border:1px solid #333; padding:5px;">ممارسات متفرقة وغير منتظمة وتعتمد غالباً على الأفراد</td></tr>
+      <tr><td style="border:1px solid #333; padding:5px; text-align:center; font-weight:bold;">3</td><td style="border:1px solid #333; padding:5px; font-weight:bold;">متوسط / قيد التطوير</td><td style="border:1px solid #333; padding:5px;">آليات وإجراءات موجودة، لكن التطبيق غير مكتمل أو غير متسق</td></tr>
+      <tr><td style="border:1px solid #333; padding:5px; text-align:center; font-weight:bold;">4</td><td style="border:1px solid #333; padding:5px; font-weight:bold;">متقدم / مؤسسي</td><td style="border:1px solid #333; padding:5px;">أنظمة واضحة ومتكاملة ومطبقة بانتظام</td></tr>
+      <tr><td style="border:1px solid #333; padding:5px; text-align:center; font-weight:bold;">5</td><td style="border:1px solid #333; padding:5px; font-weight:bold;">ناضج / تكيفي</td><td style="border:1px solid #333; padding:5px;">تُستخدم الأدلة بصورة منهجية في القرار والتعلم والتكيف المستمر</td></tr>
+    </tbody>
+  </table>
+
+  <br clear="all" style="page-break-before:always;" />
+
+  ${axesWordHtml}
+
+  <br clear="all" style="page-break-before:always;" />
+
+  <div style="background:#1b365d; color:#ffffff; padding:7px 10px; font-weight:bold; font-size:13pt; border-right:5px solid #c8102e;">
+    ملخص نتائج التشخيص المؤسسي
+  </div>
+  <table style="margin-bottom:14px; font-size:10pt;">
+    <thead>
+      <tr style="background:#f1f5f9;">
+        <th style="border:1px solid #333; padding:6px;">المحور</th>
+        <th style="border:1px solid #333; padding:6px;">مجموع الدرجات (من 20)</th>
+        <th style="border:1px solid #333; padding:6px;">المتوسط (من 5)</th>
+        <th style="border:1px solid #333; padding:6px;">أولوية التحسين</th>
+      </tr>
+    </thead>
+    <tbody>${summaryRows}</tbody>
+    <tfoot>
+      <tr style="background:#e8eef5; font-weight:bold;">
+        <td style="border:1px solid #333; padding:6px;">إجمالي الدرجات (من 160)</td>
+        <td style="border:1px solid #333; padding:6px; text-align:center;">${grandScored > 0 ? grandTotal : '—'}</td>
+        <td colspan="2" style="border:1px solid #333; padding:6px; text-align:center;">${grandScored} من 32 معياراً مقيّماً</td>
+      </tr>
+      <tr style="background:#e8eef5; font-weight:bold;">
+        <td style="border:1px solid #333; padding:6px;">المتوسط العام (من 5)</td>
+        <td colspan="3" style="border:1px solid #333; padding:6px; text-align:center;">${overallAvg !== null ? overallAvg.toFixed(2) : '—'}</td>
+      </tr>
+      <tr style="background:#e8eef5; font-weight:bold;">
+        <td style="border:1px solid #333; padding:6px;">مستوى النضج المؤسسي</td>
+        <td colspan="3" style="border:1px solid #333; padding:6px; text-align:center;">${escapeHtml(maturity.level)}${maturity.desc ? ' — ' + escapeHtml(maturity.desc) : ''}</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <h3>تحديد الفجوات ذات الأولوية</h3>
+  <table style="margin-bottom:14px; font-size:9.5pt;">
+    <thead>
+      <tr style="background:#f1f5f9;">
+        <th style="border:1px solid #333; padding:6px;">الفجوة / المشكلة</th>
+        <th style="border:1px solid #333; padding:6px;">الدليل أو المثال</th>
+        <th style="border:1px solid #333; padding:6px;">السبب الجذري المحتمل</th>
+        <th style="border:1px solid #333; padding:6px;">الأولوية</th>
+      </tr>
+    </thead>
+    <tbody>${gapsRows}</tbody>
+  </table>
+
+  <br clear="all" style="page-break-before:always;" />
+
+  <div style="background:#1b365d; color:#ffffff; padding:7px 10px; font-weight:bold; font-size:13pt; border-right:5px solid #c8102e;">
+    تحليل الأسباب الجذرية وخطة التحسين
+  </div>
+
+  <h3>أولاً: تحليل الأسباب الجذرية</h3>
+  <table style="margin-bottom:14px; font-size:9.5pt;">
+    <thead>
+      <tr style="background:#f1f5f9;">
+        <th style="border:1px solid #333; padding:6px;">الفجوة المحددة</th>
+        <th style="border:1px solid #333; padding:6px;">لماذا حدثت؟ (السبب الأول)</th>
+        <th style="border:1px solid #333; padding:6px;">ما السبب الأعمق؟</th>
+        <th style="border:1px solid #333; padding:6px;">السبب الجذري المرجح</th>
+      </tr>
+    </thead>
+    <tbody>${rootRows}</tbody>
+  </table>
+
+  <h3>ثانياً: خطة التحسين المؤسسي</h3>
+  <table style="margin-bottom:14px; font-size:9.5pt;">
+    <thead>
+      <tr style="background:#f1f5f9;">
+        <th style="border:1px solid #333; padding:6px;">الفجوة ذات الأولوية</th>
+        <th style="border:1px solid #333; padding:6px;">الإجراء المقترح</th>
+        <th style="border:1px solid #333; padding:6px;">المسؤول</th>
+        <th style="border:1px solid #333; padding:6px;">الإطار الزمني</th>
+        <th style="border:1px solid #333; padding:6px;">الموارد / الدعم المطلوب</th>
+        <th style="border:1px solid #333; padding:6px;">مؤشر النجاح</th>
+      </tr>
+    </thead>
+    <tbody>${planRows}</tbody>
+  </table>
+
+  <h3>ثالثاً: التزامات مجموعة العمل</h3>
+  <p><strong>أهم ثلاثة إجراءات نوصي بالبدء بها:</strong></p>
+  <ol>
+    <li>${escapeHtml(appState.fields.commit_1)}</li>
+    <li>${escapeHtml(appState.fields.commit_2)}</li>
+    <li>${escapeHtml(appState.fields.commit_3)}</li>
+  </ol>
+  <table style="margin-bottom:12px;">
+    <tr>
+      <td style="border:1px solid #333; padding:6px; width:50%;"><strong>الجهة / المستوى الذي يحتاج إلى اتخاذ قرار:</strong> ${escapeHtml(appState.fields.commit_decision_level)}</td>
+      <td style="border:1px solid #333; padding:6px; width:50%;"><strong>الموعد المقترح لمراجعة التقدم:</strong> ${escapeHtml(appState.fields.commit_review_date)}</td>
+    </tr>
+  </table>
+
+  <div style="background:#f8fafc; border:1px solid #333; padding:8px 10px; margin-bottom:12px;">
+    <strong>سؤال ختامي للنقاش:</strong> إذا كانت منظومة المتابعة والتقييم تنتج بيانات دقيقة وتقارير منتظمة، ولكن القرارات الحكومية لا تتغير بناءً على نتائجها، فأين تكمن المشكلة؟ وما التغيير المؤسسي الأكثر أهمية لمعالجتها؟<br/><br/>
+    ${nl2br(appState.fields.closing_discussion)}
+  </div>
+
+  <p><strong>ملاحظات إضافية:</strong><br/>${nl2br(appState.fields.additional_notes)}</p>
+
+  <hr/>
+  <div style="text-align:center; font-size:8.5pt; color:#475569;">
+    استمارة التشخيص المؤسسي للربط بين المتابعة والتقييم وصنع القرار — ورشة تكامل نظم المتابعة مع عمليات اتخاذ القرار وتطبيق تقييم منتصف المدة والتقييم الختامي
+  </div>
+</body>
+</html>`;
+
+        const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `استمارة_التشخيص_المؤسسي_${getDateStamp()}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير ملف Word (.doc) بنجاح');
+      }
+
+      // ================= Full Render & Init =================
+      function fullRender() {
+        syncStaticFieldsToUI();
+        renderAxes();
+        renderSummaryTableStructure();
+        renderPriorityGaps();
+        renderRootCauses();
+        renderImprovementPlan();
+        calculateAll();
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        loadFromStorage();
+        fullRender();
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
