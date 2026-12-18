@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الأنظمة والتطبيقات الصحية والتخطيطية</title>
+  <meta name="description" content="بوابة موحدة للوصول إلى جميع تطبيقات التخطيط الاستراتيجي، التقييم المؤسسي، الدروس التدريبية، والخدمات الصحية." />
+  <meta property="og:title" content="بوابة الأنظمة والتطبيقات الصحية والتخطيطية" />
+  <meta property="og:description" content="بوابة موحدة للوصول إلى جميع تطبيقات التخطيط الاستراتيجي، التقييم المؤسسي، الدروس التدريبية، والخدمات الصحية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --border: #dde3ea;
+      --ink: #132531;
+      --muted: #586975;
+      --accent: #0e5a63;
+      --accent-soft: #e6f2f3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 90, 99, 0.12);
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(19, 37, 49, 0.08);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .file-name {
+      direction: ltr;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .open-label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>بوابة الأنظمة والتطبيقات</h1>
+        <p class="subtitle">اختر أي تطبيق أو استمارة لفتحها مباشرة (11 صفحة متاحة)</p>
+      </div>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="ابحث باسم التطبيق أو الملف..." aria-label="البحث في التطبيقات" />
+      </div>
+    </header>
+
+    <section class="section" data-section>
+      <h2 class="section-title">التخطيط الاستراتيجي والتقييم المؤسسي</h2>
+      <div class="grid">
+        <a class="card" href="./health_str.html" data-search="الخطة الاستراتيجية لوزارة الصحة ٢٠٢٦-٢٠٣٠ نظام المتابعة health_str.html">
+          <h3 class="card-title">الخطة الاستراتيجية لوزارة الصحة ٢٠٢٦-٢٠٣٠ · نظام المتابعة</h3>
+          <div class="card-meta">
+            <span class="file-name">health_str.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+        <a class="card" href="./masterplan.html" data-search="نظام متابعة وتقييم الخطط الاستراتيجية masterplan.html">
+          <h3 class="card-title">نظام متابعة وتقييم الخطط الاستراتيجية</h3>
+          <div class="card-meta">
+            <span class="file-name">masterplan.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+        <a class="card" href="./OECD.html" data-search="استمارة ومصفوفة تقييم الخطة الوطنية للتنمية OECD-DAC OECD.html">
+          <h3 class="card-title">استمارة ومصفوفة تقييم الخطة الوطنية للتنمية (OECD-DAC)</h3>
+          <div class="card-meta">
+            <span class="file-name">OECD.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+        <a class="card" href="./giz.html" data-search="استمارة التشخيص المؤسسي GIZ giz.html">
+          <h3 class="card-title">استمارة التشخيص المؤسسي — GIZ</h3>
+          <div class="card-meta">
+            <span class="file-name">giz.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+        <a class="card" href="./drowning.html" data-search="السياسة الوطنية للحد من الغرق في العراق 2026 2030 drowning.html">
+          <h3 class="card-title">السياسة الوطنية للحد من الغرق في العراق (2026 - 2030)</h3>
+          <div class="card-meta">
+            <span class="file-name">drowning.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+        <a class="card" href="./job_survey.html" data-search="نظام إدارة استبانة الرضا الوظيفي job_survey.html">
+          <h3 class="card-title">نظام إدارة استبانة الرضا الوظيفي</h3>
+          <div class="card-meta">
+            <span class="file-name">job_survey.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" data-section>
+      <h2 class="section-title">الدروس والمواد التدريبية</h2>
+      <div class="grid">
+        <a class="card" href="./lesson1.html" data-search="تكامل نظم المتابعة مع عمليات اتخاذ القرار وتطبيق تقييم منتصف المدة lesson1.html">
+          <h3 class="card-title">تكامل نظم المتابعة مع عمليات اتخاذ القرار وتطبيق تقييم منتصف المدة</h3>
+          <div class="card-meta">
+            <span class="file-name">lesson1.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+        <a class="card" href="./lesson2.html" data-search="الدرس الثاني تكامل نظم المتابعة مع عمليات اتخاذ القرار وتقييم منتصف المدة lesson2.html">
+          <h3 class="card-title">الدرس الثاني — تكامل نظم المتابعة مع عمليات اتخاذ القرار وتقييم منتصف المدة</h3>
+          <div class="card-meta">
+            <span class="file-name">lesson2.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" data-section>
+      <h2 class="section-title">التطبيقات الصحية والشخصية</h2>
+      <div class="grid">
+        <a class="card" href="./meds-manager.html" data-search="نظام إدارة الأدوية Meds Manager meds-manager.html">
+          <h3 class="card-title">نظام إدارة الأدوية | Meds Manager</h3>
+          <div class="card-meta">
+            <span class="file-name">meds-manager.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+        <a class="card" href="./mhm_clinic.html" data-search="عيادة طب الاسنان التخصصية الدكتور محمد هاشم الموسوي mhm_clinic.html">
+          <h3 class="card-title">عيادة طب الاسنان التخصصية | الدكتور محمد هاشم الموسوي</h3>
+          <div class="card-meta">
+            <span class="file-name">mhm_clinic.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+        <a class="card" href="./salaty.html" data-search="قضاء الصلاة اليومية salaty.html">
+          <h3 class="card-title">قضاء الصلاة اليومية</h3>
+          <div class="card-meta">
+            <span class="file-name">salaty.html</span>
+            <span class="open-label">فتح ←</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div id="empty" class="empty-state">لا توجد نتائج مطابقة للبحث.</div>
+  </main>
+
+  <script>
+    const input = document.getElementById('search');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const sections = Array.from(document.querySelectorAll('[data-section]'));
+    const empty = document.getElementById('empty');
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const match = !q || card.dataset.search.toLowerCase().includes(q);
+        card.style.display = match ? 'flex' : 'none';
+        if (match) visibleCount++;
+      });
+
+      sections.forEach((sec) => {
+        const hasVisible = Array.from(sec.querySelectorAll('.card')).some(
+          (c) => c.style.display !== 'none'
+        );
+        sec.style.display = hasVisible ? 'block' : 'none';
+      });
+
+      empty.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
