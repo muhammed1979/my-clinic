@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103631">
+<title>متابعة دوام المساعدة المنزلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#132e2a;
+  --ink-soft:#3d5752;
+  --muted:#6d807b;
+  --bg:#f4f6f4;
+  --card:#ffffff;
+  --line:#e3eae6;
+  --brand:#145c4e;
+  --brand-dark:#0e3832;
+  --brand-soft:#e7f4ef;
+
+  /* Semantic Calendar Colors */
+  /* حضور = أحمر */
+  --work-text:#b91c1c;
+  --work-bg:#fff5f5;
+  --work-border:#f8b4b4;
+  --work-badge:#fee2e2;
+
+  /* إجازة = أخضر */
+  --off-text:#157347;
+  --off-bg:#f2fbf6;
+  --off-border:#a7e7c5;
+  --off-badge:#dcfce7;
+
+  /* إضافي / منقول = برتقالي كهرماني */
+  --extra-text:#b45309;
+  --extra-bg:#fffbeb;
+  --extra-border:#f6cf7c;
+  --extra-badge:#fef3c7;
+
+  /* ملاحظة / إلغاء = بنفسجي */
+  --note-text:#6d28d9;
+  --note-bg:#f6f2ff;
+  --note-border:#cbb6fb;
+  --note-badge:#ede9fe;
+
+  --shadow-sm:0 2px 10px rgba(14,56,50,.05);
+  --shadow-md:0 12px 32px rgba(14,56,50,.08);
+  --radius:18px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Tajawal',Tahoma,Arial,sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Header */
+header{
+  background:
+    radial-gradient(circle at 15% 20%, rgba(56,178,140,.22), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(255,255,255,.08), transparent 40%),
+    linear-gradient(135deg, #0e332e 0%, #175448 60%, #1e6b5b 100%);
+  color:#fff;
+  padding:28px 18px 58px;
+  position:relative;
+  overflow:hidden;
+}
+.wrap{max-width:1140px;margin:auto;padding:0 16px}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.title-group{display:flex;align-items:center;gap:14px}
+.logo-mark{
+  width:48px;height:48px;
+  border-radius:14px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.22);
+  display:grid;place-items:center;
+  flex-shrink:0;
+  backdrop-filter:blur(6px);
+}
+h1{font-size:25px;font-weight:800;margin:0 0 2px;letter-spacing:-.2px}
+header p{margin:0;color:#cde4dd;font-size:14px}
+.header-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:500;
+  color:#f3faf7;
+  backdrop-filter:blur(4px);
+}
+.pill.period-pill{
+  background:rgba(255,255,255,.2);
+  font-weight:700;
+}
+
+/* Main container */
+main{
+  max-width:1140px;
+  margin:-36px auto 48px;
+  padding:0 16px;
+  position:relative;
+  z-index:2;
+}
+
+/* KPI Cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin-bottom:18px;
+}
+.card,.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-md);
+}
+.stat{
+  padding:18px 18px 16px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.stat:hover{transform:translateY(-2px)}
+.stat::before{
+  content:'';
+  position:absolute;
+  top:0;right:0;left:0;height:4px;
+  background:var(--accent, var(--brand));
+}
+.stat.s-work{--accent:var(--work-text)}
+.stat.s-due{--accent:#0f766e}
+.stat.s-paid{--accent:var(--off-text)}
+.stat.s-rem{--accent:#b45309}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat small{color:var(--muted);font-size:13px;font-weight:500}
+.stat-ico{
+  width:32px;height:32px;border-radius:10px;
+  display:grid;place-items:center;
+  background:#f4f7f5;color:var(--accent,var(--brand));
+}
+.stat strong{
+  display:block;
+  font-size:24px;
+  font-weight:800;
+  color:var(--ink);
+  margin-top:8px;
+  line-height:1.2;
+}
+.stat .sub{
+  margin-top:4px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* Panels */
+.panel{padding:22px;margin-bottom:18px}
+.panelhead{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+h2{
+  font-size:18px;
+  font-weight:800;
+  margin:0 0 2px;
+  color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+}
+.hint{font-size:13px;color:var(--muted)}
+
+/* Controls & Inputs */
+.controls{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(150px, 1fr)) auto;
+  gap:12px;
+  align-items:end;
+}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+label{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+input,select,textarea{
+  font:inherit;
+  font-size:14px;
+  border:1.5px solid #d5e1dc;
+  border-radius:12px;
+  padding:10px 12px;
+  background:#fff;
+  color:var(--ink);
+  width:100%;
+  outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#2c8671;
+  box-shadow:0 0 0 3.5px rgba(44,134,113,.14);
+}
+textarea{resize:vertical;min-height:74px}
+
+.quick-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.quick-label{font-size:12px;color:var(--muted);font-weight:700}
+.chip-btn{
+  background:#f1f6f4;
+  color:var(--brand-dark);
+  border:1px solid #d7e5df;
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .15s;
+}
+.chip-btn:hover{background:var(--brand-soft);border-color:#98cbb8}
+
+button{
+  font:inherit;
+  font-weight:700;
+  font-size:13.5px;
+  border:0;
+  border-radius:12px;
+  padding:10px 16px;
+  cursor:pointer;
+  background:var(--brand);
+  color:#fff;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  transition:background .15s, transform .1s, box-shadow .15s;
+  white-space:nowrap;
+}
+button:hover{background:#0f4a3f}
+button:active{transform:translateY(1px)}
+button.secondary{
+  background:#eef4f1;
+  color:#1f483e;
+  border:1px solid #d7e5df;
+}
+button.secondary:hover{background:#e1ede8}
+button.pay-btn{
+  background:#157347;
+  color:#fff;
+}
+button.pay-btn:hover{background:#115e3a}
+button.danger{
+  background:#fee2e2;
+  color:#b91c1c;
+  border:1px solid #fecaca;
+}
+button.danger:hover{background:#fecaca}
+button.danger-solid{
+  background:#dc2626;
+  color:#fff;
+}
+button.danger-solid:hover{background:#b91c1c}
+button.ghost{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--line);
+}
+button.ghost:hover{background:#f5f7f6;color:var(--ink)}
+
+/* Period Banner inside Calendar */
+.range-banner{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  background:#f6faf8;
+  border:1px solid #dce8e2;
+  border-radius:12px;
+  padding:8px 14px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.range-banner strong{color:var(--brand-dark);font-weight:800}
+.range-sep{color:#9ab0a8}
+
+/* Legend */
+.legend{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.leg-item{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid transparent;
+}
+.leg-work{background:var(--work-bg);color:var(--work-text);border-color:var(--work-border)}
+.leg-off{background:var(--off-bg);color:var(--off-text);border-color:var(--off-border)}
+.leg-extra{background:var(--extra-bg);color:var(--extra-text);border-color:var(--extra-border)}
+.leg-note{background:var(--note-bg);color:var(--note-text);border-color:var(--note-border)}
+.leg-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* Calendar Grid — Centered & Balanced */
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7, minmax(0, 1fr));
+  gap:8px;
+}
+.weekday{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink-soft);
+  background:#f1f5f3;
+  border-radius:10px;
+  padding:8px 2px;
+  line-height:1.2;
+}
+.day{
+  min-height:114px;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:9px 6px;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px;
+  cursor:pointer;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.day:not(.outside):hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(15,44,41,.09);
+  z-index:1;
+}
+.day.outside{
+  background:#f8faf9;
+  border-style:dashed;
+  border-color:#e2e8e5;
+  opacity:.52;
+  cursor:default;
+}
+
+/* Calendar Empty State after Reset */
+.cal-empty{
+  grid-column:1/-1;
+  background:#f8fbf9;
+  border:1.5px dashed #cfe0d8;
+  border-radius:16px;
+  padding:32px 18px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.cal-empty-ico{
+  width:48px;height:48px;border-radius:14px;
+  background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center;
+}
+.cal-empty h3{margin:0;font-size:16px;color:var(--ink)}
+.cal-empty p{margin:0;font-size:13px;color:var(--muted);max-width:420px}
+
+/* Status Tile Styling */
+.day.st-work{background:var(--work-bg);border-color:var(--work-border)}
+.day.st-off{background:var(--off-bg);border-color:var(--off-border)}
+.day.st-extra{background:var(--extra-bg);border-color:var(--extra-border)}
+.day.st-cancel{background:var(--note-bg);border-color:var(--note-border)}
+
+.day.has-note::after{
+  content:'';
+  position:absolute;
+  bottom:0;right:0;left:0;
+  height:3.5px;
+  background:var(--note-text);
+}
+.day.today{
+  border:2px solid var(--brand);
+  box-shadow:0 0 0 2px rgba(20,92,78,.15);
+}
+
+.day-head{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+}
+.day .num{
+  font-weight:800;
+  font-size:15.5px;
+  color:var(--ink);
+  line-height:1.1;
+  text-align:center;
+}
+.day-badges{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  max-width:100%;
+}
+.day .mchip{
+  font-size:10px;
+  font-weight:700;
+  background:rgba(19,46,42,.08);
+  color:var(--ink-soft);
+  padding:1px 6px;
+  border-radius:999px;
+  line-height:1.35;
+  max-width:100%;
+  text-align:center;
+}
+.day.month-first .mchip{
+  background:var(--brand);
+  color:#fff;
+}
+.bound-flag{
+  font-size:9.5px;
+  font-weight:800;
+  padding:1px 6px;
+  border-radius:999px;
+  background:var(--ink);
+  color:#fff;
+  line-height:1.35;
+}
+.today-dot{
+  font-size:9.5px;
+  font-weight:800;
+  padding:1px 6px;
+  border-radius:999px;
+  background:var(--brand-soft);
+  color:var(--brand-dark);
+  border:1px solid #9fd0be;
+  line-height:1.35;
+}
+
+.day-body{
+  flex:1;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+
+.day .tag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:11.5px;
+  font-weight:800;
+  border-radius:999px;
+  padding:3px 9px;
+  line-height:1.35;
+  max-width:100%;
+  word-break:break-word;
+}
+.st-work .tag{background:var(--work-badge);color:var(--work-text)}
+.st-off .tag{background:var(--off-badge);color:var(--off-text)}
+.st-extra .tag{background:var(--extra-badge);color:var(--extra-text)}
+.st-cancel .tag{background:var(--note-badge);color:var(--note-text)}
+
+.outside-label{
+  font-size:10.5px;
+  color:var(--muted);
+  line-height:1.3;
+  text-align:center;
+}
+
+.day .note-chip{
+  font-size:10px;
+  font-weight:700;
+  background:var(--note-badge);
+  color:var(--note-text);
+  border:1px solid var(--note-border);
+  border-radius:8px;
+  padding:2px 5px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  max-width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.day .note-chip span{
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.day .money{
+  width:100%;
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink-soft);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  line-height:1.2;
+}
+.day .money.custom-rate{color:var(--extra-text)}
+
+/* Two-column bottom layout */
+.summary-grid{
+  display:grid;
+  grid-template-columns:1.25fr .95fr;
+  gap:16px;
+  align-items:start;
+}
+.tablewrap{
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:700;background:#f7faf8;font-size:12.5px}
+.row-highlight td{background:#f7faf8;font-weight:800}
+.row-rem td{background:#fffbeb;color:#92400e;font-weight:800}
+.row-settled td{background:#f0fdf4;color:#157347;font-weight:800}
+
+.progress-box{
+  background:#f8fbf9;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+}
+.progress-box h3{margin:0 0 10px;font-size:15px;color:var(--ink)}
+.bar-track{
+  height:12px;
+  border-radius:999px;
+  background:#e4ece8;
+  overflow:hidden;
+  margin:10px 0 8px;
+}
+.bar-fill{
+  height:100%;
+  background:linear-gradient(90deg, #157347, #26a269);
+  border-radius:999px;
+  transition:width .35s ease;
+}
+.mini-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.mini-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+}
+.mini-card small{display:block;font-size:11.5px;color:var(--muted)}
+.mini-card strong{font-size:16px;color:var(--ink)}
+
+/* Badges in Log */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:700;
+}
+.b-work{background:var(--work-badge);color:var(--work-text)}
+.b-off{background:var(--off-badge);color:var(--off-text)}
+.b-extra{background:var(--extra-badge);color:var(--extra-text)}
+.b-note{background:var(--note-badge);color:var(--note-text)}
+.b-pay{background:#dcfce7;color:#157347}
+
+/* Tabs in Log */
+.tabs{display:inline-flex;background:#eef4f1;padding:3px;border-radius:11px;gap:3px}
+.tab{
+  padding:6px 12px;
+  border-radius:8px;
+  font-size:12.5px;
+  font-weight:700;
+  background:transparent;
+  color:var(--ink-soft);
+}
+.tab.active{background:#fff;color:var(--brand-dark);box-shadow:var(--shadow-sm)}
+.tab:hover:not(.active){background:rgba(255,255,255,.5)}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.empty{text-align:center;padding:24px;color:var(--muted);font-size:13.5px}
+.note-box{
+  background:#f5f9f7;
+  border:1px solid #e0ebe6;
+  border-radius:12px;
+  padding:11px 14px;
+  font-size:12.5px;
+  color:var(--ink-soft);
+  margin-top:14px;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+}
+.note-box.warn-storage{
+  background:#fffbeb;
+  border-color:#f6cf7c;
+  color:#92400e;
+}
+
+/* Modal */
+.modalback{
+  position:fixed;inset:0;
+  background:rgba(12,35,31,.52);
+  backdrop-filter:blur(3px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:50;
+}
+.modalback.open{display:flex}
+.modal{
+  background:#fff;
+  border-radius:20px;
+  padding:22px;
+  width:min(490px,100%);
+  max-height:92vh;
+  overflow:auto;
+  box-shadow:0 24px 64px rgba(0,0,0,.22);
+  animation:pop .16s ease-out;
+}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:14px;
+}
+.modal h3{margin:0;color:var(--ink);font-size:19px;font-weight:800}
+.close-x{
+  background:#f1f5f3;color:var(--ink-soft);
+  width:34px;height:34px;padding:0;border-radius:10px;font-size:18px;
+}
+.modal-meta{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:#f6faf8;border:1px solid var(--line);
+  border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:14px;
+}
+.status-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:14px;
+}
+.status-opt{
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:10px 11px;
+  cursor:pointer;
+  background:#fff;
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  transition:all .14s;
+}
+.status-opt strong{font-size:13px;color:var(--ink)}
+.status-opt small{font-size:11px;color:var(--muted);font-weight:400}
+.status-opt.active[data-val="auto"]{border-color:var(--brand);background:var(--brand-soft)}
+.status-opt.active[data-val="present"]{border-color:var(--extra-text);background:var(--extra-bg)}
+.status-opt.active[data-val="moved"]{border-color:var(--extra-text);background:var(--extra-bg)}
+.status-opt.active[data-val="off"]{border-color:var(--note-text);background:var(--note-bg)}
+
+.modalgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal .full{grid-column:1/-1}
+.modalbuttons{
+  display:flex;gap:8px;justify-content:flex-start;margin-top:18px;flex-wrap:wrap;
+}
+.swap-box{
+  display:none;
+  background:#fffbeb;
+  border:1px dashed var(--extra-border);
+  border-radius:12px;
+  padding:11px 12px;
+  margin-bottom:12px;
+}
+.swap-box.show{display:block}
+
+.warn-list{
+  background:#fff5f5;
+  border:1px solid #fecaca;
+  border-radius:12px;
+  padding:12px 14px;
+  margin:10px 0 6px;
+  color:#991b1b;
+  font-size:13px;
+}
+.warn-list ul{margin:6px 0 0;padding-right:18px}
+.warn-list li{margin-bottom:3px}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:#113630;
+  color:#fff;
+  padding:11px 18px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:700;
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+  opacity:0;
+  pointer-events:none;
+  transition:all .22s ease;
+  z-index:100;
+  max-width:90vw;
+  text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12.5px;
+  padding:14px 16px 28px;
+}
+
+/* Responsive */
+@media(max-width:960px){
+  .controls{grid-template-columns:1fr 1fr}
+  .controls button{grid-column:1/-1}
+  .summary-grid{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .stat strong{font-size:20px}
+  .panel{padding:15px}
+  .legend{justify-content:center}
+  .leg-item{font-size:11.5px;padding:4px 10px}
+  .calendar{gap:5px}
+  .weekday{font-size:11.5px;padding:7px 2px}
+  .day{min-height:92px;padding:7px 3px;border-radius:12px;gap:4px}
+  .day .num{font-size:14px}
+  .day .tag{font-size:10.5px;padding:2px 6px}
+  .day .money{font-size:10px}
+  .day .note-chip{font-size:9px;padding:1px 4px}
+  .day .mchip{font-size:9px;padding:1px 5px}
+  .bound-flag,.today-dot{font-size:8.5px;padding:1px 5px}
+}
+@media(max-width:480px){
+  header{padding:22px 14px 50px}
+  h1{font-size:21px}
+  .controls{grid-template-columns:1fr}
+  .calendar{gap:4px}
+  .weekday{font-size:10px;padding:6px 1px;border-radius:8px}
+  .day{min-height:80px;padding:6px 2px;border-radius:10px;gap:3px}
+  .day .num{font-size:13.5px}
+  .day .tag{font-size:10px;padding:2px 5px;line-height:1.25}
+  .day .mchip{font-size:8.5px;padding:1px 4px;line-height:1.2}
+  .bound-flag,.today-dot{font-size:8px;padding:1px 4px;line-height:1.2}
+  .outside-label{font-size:9px}
+  .day .money{display:none}
+  .status-grid,.modalgrid{grid-template-columns:1fr}
+}
+
+/* Print Styles */
+@media print{
+  body{background:#fff;color:#000}
+  header{background:#fff!important;color:#000!important;padding:0 0 12px!important;border-bottom:2px solid #145c4e}
+  header p{color:#444!important}
+  .logo-mark,.pill:not(.period-pill),button,.quick-bar,.controls,.note-box,footer,.tabs,.actions,.no-print{display:none!important}
+  .pill.period-pill{color:#000!important;border-color:#999!important;background:#f4f4f4!important}
+  main{margin:12px 0 0;max-width:none;padding:0}
+  .panel,.card{box-shadow:none;break-inside:avoid;border-color:#ccc}
+  .cards{gap:8px;margin-bottom:12px}
+  .calendar{gap:4px}
+  .day{min-height:78px;padding:5px 3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tag,.leg-item,.badge,.note-chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="title-group">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <path d="M9 16l2 2 4-4"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 id="appTitle">متابعة دوام المساعدة المنزلية</h1>
+        <p>احتساب دقيق حسب الفترة المختارة، مع تمييز لوني واضح للأيام والاستثناءات والأجور</p>
+      </div>
+    </div>
+    <div class="header-pills">
+      <span class="pill">مناوبة: يوم حضور ويوم إجازة</span>
+      <span class="pill period-pill" id="headerPeriodPill">—</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- KPI Cards -->
+  <section class="cards">
+    <div class="card stat s-work">
+      <div class="stat-top">
+        <small>أيام الحضور في الفترة</small>
+        <span class="stat-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+        </span>
+      </div>
+      <strong id="daysStat">—</strong>
+      <div class="sub" id="daysSub">—</div>
+    </div>
+
+    <div class="card stat s-due">
+      <div class="stat-top">
+        <small>إجمالي المستحقات</small>
+        <span class="stat-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
+        </span>
+      </div>
+      <strong id="dueStat">—</strong>
+      <div class="sub" id="rateSub">أجرة اليوم: 12,500 د.ع</div>
+    </div>
+
+    <div class="card stat s-paid">
+      <div class="stat-top">
+        <small>المدفوع ضمن الفترة</small>
+        <span class="stat-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+        </span>
+      </div>
+      <strong id="paidStat">—</strong>
+      <div class="sub" id="paidSub">—</div>
+    </div>
+
+    <div class="card stat s-rem">
+      <div class="stat-top">
+        <small>الرصيد المتبقي</small>
+        <span class="stat-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </span>
+      </div>
+      <strong id="remStat">—</strong>
+      <div class="sub" id="remSub">—</div>
+    </div>
+  </section>
+
+  <!-- Settings Panel -->
+  <section class="panel no-print">
+    <div class="panelhead">
+      <div>
+        <h2>تحديد فترة الاحتساب والإعدادات</h2>
+        <div class="hint">تاريخ البداية يُعدّ أول يوم حضور تبدأ منه المناوبة تلقائياً، ويُحسب الدوام شاملاً يوم النهاية (سواء كان يوم حضور أو إجازة).</div>
+      </div>
+      <button type="button" class="danger" id="openResetBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+        تصفير كافة البيانات
+      </button>
+    </div>
+
+    <div class="controls">
+      <div class="field">
+        <label for="startDate">تاريخ البداية (أول يوم حضور)</label>
+        <input type="date" id="startDate">
+      </div>
+      <div class="field">
+        <label for="endDate">تاريخ النهاية (مشمول بالحساب)</label>
+        <input type="date" id="endDate">
+      </div>
+      <div class="field">
+        <label for="dailyRate">أجرة يوم العمل (د.ع)</label>
+        <input type="number" id="dailyRate" min="0" step="250" value="12500">
+      </div>
+      <div class="field">
+        <label for="helperName">اسم المساعدة (اختياري)</label>
+        <input type="text" id="helperName" placeholder="مثلاً: أم علي">
+      </div>
+      <button id="saveSettings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        تطبيق وحفظ
+      </button>
+    </div>
+
+    <div class="quick-bar">
+      <span class="quick-label">تحديد سريع للنهاية:</span>
+      <button type="button" class="chip-btn" data-span="14">15 يوماً من البداية</button>
+      <button type="button" class="chip-btn" data-span="29">30 يوماً من البداية</button>
+      <button type="button" class="chip-btn" data-span="today">حتى تاريخ اليوم</button>
+      <button type="button" class="chip-btn" data-span="nextCycle">بدء فترة جديدة بعد النهاية</button>
+    </div>
+  </section>
+
+  <!-- Calendar Panel -->
+  <section class="panel">
+    <div class="panelhead">
+      <div>
+        <h2>روزنامة الفترة المختارة</h2>
+        <div class="hint">اضغط على أي يوم داخل الفترة لتسجيل حضور إضافي، نقل موعد، إلغاء دوام، تعديل أجر، أو إضافة ملاحظة.</div>
+      </div>
+      <div class="range-banner" id="rangeBanner">—</div>
+    </div>
+
+    <div class="legend">
+      <span class="leg-item leg-work"><i class="leg-dot"></i>حضور (يوم عمل مستحق)</span>
+      <span class="leg-item leg-off"><i class="leg-dot"></i>إجازة (حسب المناوبة)</span>
+      <span class="leg-item leg-extra"><i class="leg-dot"></i>إضافي / دوام منقول</span>
+      <span class="leg-item leg-note"><i class="leg-dot"></i>ملاحظة خاصة / إلغاء دوام</span>
+    </div>
+
+    <div class="calendar" id="calendar"></div>
+  </section>
+
+  <!-- Financial Summary Panel -->
+  <section class="panel">
+    <div class="panelhead">
+      <div>
+        <h2>كشف الحساب المالي للفترة</h2>
+        <div class="hint">ملخص تفصيلي لأيام العمل والمستحقات والمدفوعات من تاريخ البداية حتى تاريخ النهاية.</div>
+      </div>
+      <div class="actions">
+        <button class="pay-btn" id="openPayBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          تسجيل دفعة مالية
+        </button>
+        <button class="secondary" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          طباعة الكشف
+        </button>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>البيان</th><th>التفاصيل / المبلغ</th></tr></thead>
+          <tbody id="summary"></tbody>
+        </table>
+      </div>
+
+      <div class="progress-box">
+        <h3>نسبة السداد للفترة الحالية</h3>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft)">
+          <span id="progressText">0% مسدّد</span>
+          <strong id="progressRatio">0 / 0 د.ع</strong>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="progressBar" style="width:0%"></div></div>
+        <div class="hint" id="progressHint">لم يتم تسجيل دفعات لهذه الفترة بعد.</div>
+
+        <div class="mini-stats">
+          <div class="mini-card">
+            <small>إجمالي الدفعات (كل السجل)</small>
+            <strong id="allTimePaid">0 د.ع</strong>
+          </div>
+          <div class="mini-card">
+            <small>أيام الملاحظات والتعديلات</small>
+            <strong id="modCount">0 يوم</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Log & Backup Panel -->
+  <section class="panel">
+    <div class="panelhead">
+      <div>
+        <h2>سجل الاستثناءات والملاحظات والدفعات</h2>
+        <div class="hint">يعرض الأيام المعدّلة أو التي تحتوي على ملاحظات، بالإضافة إلى جميع الدفعات المالية.</div>
+      </div>
+      <div class="actions">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" id="tabPeriod">الفترة الحالية</button>
+          <button type="button" class="tab" id="tabAll">كل السجل</button>
+        </div>
+        <button class="secondary" id="exportBtn">تصدير نسخة JSON</button>
+        <button class="secondary" id="importBtn">استيراد نسخة</button>
+        <button type="button" class="danger" id="openResetBtn2">تصفير الكل</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>النوع / الحالة</th>
+            <th>المبلغ</th>
+            <th>الملاحظة</th>
+            <th class="no-print">إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="log"></tbody>
+      </table>
+    </div>
+
+    <div class="note-box" id="storageNote">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span id="storageNoteText">تُحفظ بياناتك تلقائياً داخل المتصفح على هذا الجهاز. يُنصح بالضغط على <b>«تصدير نسخة JSON»</b> بين فترة وأخرى للاحتفاظ بنسخة احتياطية أو نقلها لهاتف آخر.</span>
+    </div>
+  </section>
+
+  <footer>متابعة دوام المساعدة المنزلية — جميع المبالغ بالدينار العراقي (د.ع)</footer>
+</main>
+
+<!-- Day Edit Modal -->
+<div class="modalback" id="dayModalBack">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h3>تعديل تفاصيل اليوم</h3>
+        <div class="hint" id="modalDatePretty"></div>
+      </div>
+      <button type="button" class="close-x" id="closeDayModal" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="modal-meta" id="modalAutoInfo"></div>
+
+    <label style="display:block;margin-bottom:7px">اختر حالة هذا اليوم:</label>
+    <div class="status-grid" id="statusGrid">
+      <button type="button" class="status-opt" data-val="auto">
+        <strong>حسب المناوبة الأصلية</strong>
+        <small>تلقائي (يوم حضور / يوم إجازة)</small>
+      </button>
+      <button type="button" class="status-opt" data-val="present">
+        <strong>حضور إضافي</strong>
+        <small>حضرت في يوم إجازتها</small>
+      </button>
+      <button type="button" class="status-opt" data-val="moved">
+        <strong>دوام منقول لهذا اليوم</strong>
+        <small>تبديل موعد يوم عمل آخر</small>
+      </button>
+      <button type="button" class="status-opt" data-val="off">
+        <strong>إلغاء دوام / غياب</strong>
+        <small>لم تحضر في هذا اليوم</small>
+      </button>
+    </div>
+
+    <div class="swap-box" id="swapBox">
+      <div class="field">
+        <label for="swapCancelDate">هل تريد إلغاء يوم الدوام الأصلي المنقول منه تلقائياً؟ (اختياري)</label>
+        <input type="date" id="swapCancelDate">
+        <span class="hint">عند اختيار تاريخ هنا، سيُعلّم ذلك اليوم كـ «إلغاء دوام» تلقائياً مع ربط الملاحظة.</span>
+      </div>
+    </div>
+
+    <div class="modalgrid">
+      <div class="field">
+        <label for="dayRate">الأجر لهذا اليوم (د.ع)</label>
+        <input id="dayRate" type="number" min="0" step="250">
+      </div>
+      <div class="field" style="justify-content:flex-end">
+        <button type="button" class="secondary" id="resetRateBtn" style="height:44px">إرجاع للأجرة الافتراضية</button>
+      </div>
+      <div class="field full">
+        <label for="dayNote">ملاحظة خاصة على اليوم (تظهر باللون البنفسجي في الروزنامة)</label>
+        <textarea id="dayNote" placeholder="مثلاً: طلبت حضورها لتنظيف إضافي، أو تم تأجيل الموعد ليوم الغد..."></textarea>
+      </div>
+    </div>
+
+    <div class="modalbuttons">
+      <button type="button" id="saveDay">حفظ التعديل</button>
+      <button type="button" class="danger" id="clearDay">إزالة التعديل والعودة للتلقائي</button>
+      <button type="button" class="ghost" id="cancelDayModal">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modalback" id="payModalBack">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h3>تسجيل دفعة مالية</h3>
+        <div class="hint">تُحتسب الدفعة ضمن الفترة المختارة إذا وقع تاريخها بين البداية والنهاية.</div>
+      </div>
+      <button type="button" class="close-x" id="closePayModal" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="modalgrid">
+      <div class="field">
+        <label for="payDate">تاريخ الدفع</label>
+        <input type="date" id="payDate">
+      </div>
+      <div class="field">
+        <label for="payAmount">المبلغ المدفوع (د.ع)</label>
+        <input type="number" id="payAmount" min="250" step="250" placeholder="مثلاً: 100000">
+      </div>
+      <div class="field full">
+        <button type="button" class="chip-btn" id="fillRemainingBtn" style="align-self:flex-start">تعبئة المبلغ المتبقي بالكامل</button>
+      </div>
+      <div class="field full">
+        <label for="payNote">ملاحظة (اختياري)</label>
+        <input type="text" id="payNote" placeholder="مثلاً: دفعة أولى، تصفية الحساب، سلفة...">
+      </div>
+    </div>
+
+    <div class="modalbuttons">
+      <button type="button" class="pay-btn" id="savePayBtn">حفظ الدفعة</button>
+      <button type="button" class="ghost" id="cancelPayModal">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reset All Data Confirmation Modal -->
+<div class="modalback" id="resetModalBack">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h3 style="color:#b91c1c">تأكيد تصفير كافة البيانات</h3>
+        <div class="hint">لا يمكن التراجع عن هذه الخطوة بعد تنفيذها.</div>
+      </div>
+      <button type="button" class="close-x" id="closeResetModal" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="warn-list">
+      <strong>سيؤدي هذا الإجراء إلى تصفير ومسح ما يلي بالكامل:</strong>
+      <ul>
+        <li>تصفير التواريخ وإفراغ الروزنامة والعدادات إلى (0).</li>
+        <li>حذف جميع الاستثناءات والملاحظات المسجلة على الأيام.</li>
+        <li>حذف جميع الدفعات المالية واسم المساعدة، وإرجاع الأجرة الافتراضية إلى 12,500 د.ع.</li>
+      </ul>
+    </div>
+    <p class="hint" style="margin:8px 0 0">إذا كنت ترغب بالاحتفاظ بسجلّك السابق، اضغط «تصدير نسخة أولاً» قبل التصفير.</p>
+
+    <div class="modalbuttons">
+      <button type="button" class="danger-solid" id="confirmResetBtn">نعم، تصفير كافة البيانات</button>
+      <button type="button" class="secondary" id="backupBeforeResetBtn">تصدير نسخة أولاً</button>
+      <button type="button" class="ghost" id="cancelResetModal">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY_V2 = 'helper_attendance_v2';
+const KEY_V1 = 'helper_attendance_v1';
+
+const monthNames = [
+  'كانون الثاني','شباط','آذار','نيسان','أيار','حزيران',
+  'تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'
+];
+const dayNames = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const weekHeaders = ['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+
+let data = {
+  helperName: '',
+  startDate: '',
+  endDate: '',
+  rate: 12500,
+  overrides: {},
+  payments: [],
+  isCleared: false
+};
+let selectedDate = '';
+let selectedStatus = 'auto';
+let logMode = 'period';
+let toastTimer = null;
+let canStore = true;
+
+// --- Safe Storage Wrappers (prevents crashes on Android content:// URIs) ---
+function checkStorage(){
+  try{
+    const k = '__ha_test__';
+    window.localStorage.setItem(k, '1');
+    window.localStorage.removeItem(k);
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+function safeGet(k){
+  try{ return window.localStorage.getItem(k); }catch(e){ return null; }
+}
+function safeSet(k, v){
+  try{ window.localStorage.setItem(k, v); return true; }catch(e){ return false; }
+}
+function safeRemove(k){
+  try{ window.localStorage.removeItem(k); return true; }catch(e){ return false; }
+}
+
+// --- Date Utilities (UTC-safe, no DST drift) ---
+function pad2(n){ return String(n).padStart(2,'0'); }
+function todayYMD(){
+  const d = new Date();
+  return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+}
+function parseYMD(s){
+  const [y,m,d] = s.split('-').map(Number);
+  return {y,m,d};
+}
+function utcMs(s){
+  const {y,m,d} = parseYMD(s);
+  return Date.UTC(y, m-1, d);
+}
+function fromUtcMs(ms){
+  const d = new Date(ms);
+  return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth()+1)}-${pad2(d.getUTCDate())}`;
+}
+function diffDays(a, b){
+  return Math.round((utcMs(b) - utcMs(a)) / 86400000);
+}
+function addDays(s, n){
+  return fromUtcMs(utcMs(s) + n * 86400000);
+}
+function satOffset(s){
+  return (new Date(utcMs(s)).getUTCDay() + 1) % 7;
+}
+function prettyDate(s, withWeekday = false){
+  if(!s) return '—';
+  const {y,m,d} = parseYMD(s);
+  const base = `${d} ${monthNames[m-1]} ${y}`;
+  if(!withWeekday) return base;
+  const wd = dayNames[new Date(utcMs(s)).getUTCDay()];
+  return `${wd}، ${base}`;
+}
+function fmtMoney(n){
+  return new Intl.NumberFormat('en-US').format(Math.round(n || 0)) + ' د.ع';
+}
+function escapeHtml(s){
+  return String(s || '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function hasRange(){
+  return Boolean(data.startDate && data.endDate && data.endDate >= data.startDate);
+}
+
+// --- Storage & Migration ---
+function makeEmptyData(){
+  return {
+    helperName: '',
+    startDate: '',
+    endDate: '',
+    rate: 12500,
+    overrides: {},
+    payments: [],
+    isCleared: true
+  };
+}
+
+function load(){
+  canStore = checkStorage();
+  if(!canStore){
+    const box = $('storageNote');
+    box.classList.add('warn-storage');
+    $('storageNoteText').innerHTML =
+      'ملاحظة: فتح الملف مباشرة عبر <b>content://</b> في متصفح الهاتف قد يمنع الحفظ التلقائي بعد إغلاق الصفحة. كافة الأزرار والتعديلات والتصفير تعمل الآن بشكل كامل، ويُنصح بالضغط على <b>«تصدير نسخة JSON»</b> لحفظ سجلّك على الجهاز.';
+  }
+
+  let loadedSaved = false;
+  try{
+    let raw = safeGet(KEY_V2);
+    if(!raw) raw = safeGet(KEY_V1);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === 'object'){
+        loadedSaved = true;
+        data = {
+          helperName: parsed.helperName || '',
+          startDate: parsed.startDate || '',
+          endDate: parsed.endDate || '',
+          rate: Number.isFinite(Number(parsed.rate)) ? Number(parsed.rate) : 12500,
+          overrides: parsed.overrides || {},
+          payments: Array.isArray(parsed.payments) ? parsed.payments : [],
+          isCleared: Boolean(parsed.isCleared)
+        };
+      }
+    }
+  }catch(e){}
+
+  if(!loadedSaved){
+    data.startDate = todayYMD();
+    data.endDate = addDays(data.startDate, 29);
+    data.isCleared = false;
+  } else if(!data.isCleared){
+    if(!data.startDate) data.startDate = todayYMD();
+    if(!data.endDate || data.endDate < data.startDate) data.endDate = addDays(data.startDate, 29);
+  }
+}
+
+function persist(){
+  safeSet(KEY_V2, JSON.stringify(data));
+}
+
+// --- Core Attendance Logic ---
+function basePresent(s){
+  if(!data.startDate) return false;
+  const diff = diffDays(data.startDate, s);
+  return diff >= 0 && diff % 2 === 0;
+}
+
+function getDay(s){
+  const o = data.overrides[s];
+  const scheduled = basePresent(s);
+  const status = o?.status || 'auto';
+  let present = false;
+  if(status === 'present' || status === 'moved') present = true;
+  else if(status === 'off') present = false;
+  else present = scheduled;
+
+  const rate = present ? (o && o.rate !== undefined && o.rate !== null ? Number(o.rate) : Number(data.rate)) : 0;
+  const note = (o?.note || '').trim();
+  const customRate = present && o && o.rate !== undefined && Number(o.rate) !== Number(data.rate);
+
+  let visualType = 'off';
+  let label = 'إجازة';
+
+  if(status === 'off'){
+    visualType = 'cancel';
+    label = 'إلغاء';
+  } else if(status === 'present'){
+    visualType = 'extra';
+    label = 'إضافي';
+  } else if(status === 'moved'){
+    visualType = 'extra';
+    label = 'منقول';
+  } else {
+    if(scheduled){
+      visualType = 'work';
+      label = 'حضور';
+    } else {
+      visualType = 'off';
+      label = 'إجازة';
+    }
+  }
+
+  let fullLabel = label;
+  if(status === 'off') fullLabel = 'إلغاء دوام';
+  else if(status === 'present') fullLabel = 'حضور إضافي';
+  else if(status === 'moved') fullLabel = 'دوام منقول';
+
+  return { scheduled, status, present, rate, note, customRate, visualType, label, fullLabel, manual: !!o };
+}
+
+function periodStats(){
+  let allTimePaid = 0;
+  for(const p of data.payments){
+    allTimePaid += Number(p.amount) || 0;
+  }
+
+  if(!hasRange()){
+    return {
+      hasRange: false,
+      totalSpan: 0,
+      presentCount: 0,
+      regularCount: 0,
+      extraCount: 0,
+      offCount: 0,
+      cancelCount: 0,
+      notedCount: 0,
+      totalDue: 0,
+      periodPaid: 0,
+      periodPayCount: 0,
+      allTimePaid,
+      remaining: 0
+    };
+  }
+
+  const totalSpan = diffDays(data.startDate, data.endDate) + 1;
+  let presentCount = 0, regularCount = 0, extraCount = 0, offCount = 0, cancelCount = 0, notedCount = 0;
+  let totalDue = 0;
+
+  for(let i = 0; i < totalSpan; i++){
+    const s = addDays(data.startDate, i);
+    const g = getDay(s);
+    if(g.note || g.manual) notedCount++;
+    if(g.present){
+      presentCount++;
+      totalDue += g.rate;
+      if(g.status === 'present' || g.status === 'moved') extraCount++;
+      else regularCount++;
+    } else {
+      if(g.status === 'off') cancelCount++;
+      else offCount++;
+    }
+  }
+
+  let periodPaid = 0, periodPayCount = 0;
+  for(const p of data.payments){
+    const amt = Number(p.amount) || 0;
+    if(p.date >= data.startDate && p.date <= data.endDate){
+      periodPaid += amt;
+      periodPayCount++;
+    }
+  }
+
+  return {
+    hasRange: true,
+    totalSpan,
+    presentCount,
+    regularCount,
+    extraCount,
+    offCount,
+    cancelCount,
+    notedCount,
+    totalDue,
+    periodPaid,
+    periodPayCount,
+    allTimePaid,
+    remaining: totalDue - periodPaid
+  };
+}
+
+// --- Rendering ---
+function render(){
+  const nameSuffix = data.helperName ? ` — ${data.helperName}` : '';
+  $('appTitle').textContent = 'متابعة دوام المساعدة المنزلية' + nameSuffix;
+
+  const st = periodStats();
+
+  if(!st.hasRange){
+    $('headerPeriodPill').textContent = 'لا توجد فترة محددة';
+    $('rangeBanner').innerHTML = '<span>اختر <strong>تاريخ البداية والنهاية</strong> في الأعلى لبدء الاحتساب</span>';
+    $('daysStat').textContent = '0 يوم';
+    $('daysSub').textContent = 'لم يتم تحديد فترة بعد';
+    $('dueStat').textContent = fmtMoney(0);
+    $('rateSub').textContent = `أجرة اليوم الافتراضية: ${fmtMoney(data.rate)}`;
+    $('paidStat').textContent = fmtMoney(0);
+    $('paidSub').textContent = 'لا توجد دفعات مسجلة';
+    $('remStat').textContent = fmtMoney(0);
+    $('remStat').style.color = 'var(--ink)';
+    $('remSub').textContent = 'البيانات مصفّرة';
+  } else {
+    const startLabel = prettyDate(data.startDate);
+    const endLabel = prettyDate(data.endDate);
+
+    $('headerPeriodPill').textContent = `${startLabel} ← ${endLabel} (${st.totalSpan} يوماً)`;
+    $('rangeBanner').innerHTML = `
+      <span>من <strong>${startLabel}</strong></span>
+      <span class="range-sep">←</span>
+      <span>إلى <strong>${endLabel}</strong></span>
+      <span class="range-sep">•</span>
+      <span>المدة: <strong>${st.totalSpan} يوماً</strong></span>
+    `;
+
+    $('daysStat').textContent = `${st.presentCount} يوم`;
+    $('daysSub').textContent = `معتاد: ${st.regularCount} • إضافي/منقول: ${st.extraCount}`;
+    $('dueStat').textContent = fmtMoney(st.totalDue);
+    $('rateSub').textContent = `أجرة اليوم الافتراضية: ${fmtMoney(data.rate)}`;
+    $('paidStat').textContent = fmtMoney(st.periodPaid);
+    $('paidSub').textContent = st.periodPayCount ? `عبر ${st.periodPayCount} دفعة مسجلة` : 'لا توجد دفعات في هذه الفترة';
+
+    if(st.remaining > 0){
+      $('remStat').textContent = fmtMoney(st.remaining);
+      $('remStat').style.color = '#b45309';
+      $('remSub').textContent = 'مستحق للدفع';
+    } else if(st.remaining === 0){
+      $('remStat').textContent = '0 د.ع';
+      $('remStat').style.color = '#157347';
+      $('remSub').textContent = st.totalDue > 0 ? 'تم السداد بالكامل ✓' : 'لا توجد مستحقات';
+    } else {
+      $('remStat').textContent = fmtMoney(Math.abs(st.remaining));
+      $('remStat').style.color = '#157347';
+      $('remSub').textContent = 'رصيد مدفوع مقدماً (زيادة)';
+    }
+  }
+
+  renderCalendar();
+  renderSummary(st);
+  renderLog();
+}
+
+function renderCalendar(){
+  const cal = $('calendar');
+  cal.innerHTML = '';
+
+  if(!hasRange()){
+    cal.innerHTML = `
+      <div class="cal-empty">
+        <div class="cal-empty-ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>تم تصفير البيانات — الروزنامة فارغة</h3>
+        <p>حدد تاريخ البداية (أول يوم حضور) وتاريخ النهاية في الأعلى، أو اضغط الزر أدناه لبدء فترة جديدة من اليوم.</p>
+        <button type="button" id="startFromTodayBtn">البدء من تاريخ اليوم (30 يوماً)</button>
+      </div>
+    `;
+    $('startFromTodayBtn').onclick = () => {
+      data.startDate = todayYMD();
+      data.endDate = addDays(data.startDate, 29);
+      data.isCleared = false;
+      persist();
+      syncInputs();
+      render();
+      showToast('تم بدء فترة جديدة من تاريخ اليوم');
+    };
+    return;
+  }
+
+  weekHeaders.forEach(w => {
+    const el = document.createElement('div');
+    el.className = 'weekday';
+    el.textContent = w;
+    cal.appendChild(el);
+  });
+
+  const gridStart = addDays(data.startDate, -satOffset(data.startDate));
+  const gridEnd = addDays(data.endDate, 6 - satOffset(data.endDate));
+  const totalCells = diffDays(gridStart, gridEnd) + 1;
+  const today = todayYMD();
+  const renderCap = Math.min(totalCells, 420);
+
+  for(let i = 0; i < renderCap; i++){
+    const s = addDays(gridStart, i);
+    const inRange = s >= data.startDate && s <= data.endDate;
+    const {m, d} = parseYMD(s);
+    const el = document.createElement('div');
+
+    if(!inRange){
+      el.className = 'day outside';
+      el.innerHTML = `
+        <div class="day-head">
+          <span class="num">${d}</span>
+          ${d === 1 ? `<div class="day-badges"><span class="mchip">${monthNames[m-1]}</span></div>` : ''}
+        </div>
+        <div class="day-body">
+          <span class="outside-label">خارج<br>الفترة</span>
+        </div>
+      `;
+      cal.appendChild(el);
+      continue;
+    }
+
+    const g = getDay(s);
+    const isStart = s === data.startDate;
+    const isEnd = s === data.endDate;
+    const isMonthFirst = d === 1;
+    const showMonthChip = isStart || isMonthFirst || isEnd;
+
+    let cls = `day st-${g.visualType}`;
+    if(g.note) cls += ' has-note';
+    if(s === today) cls += ' today';
+    if(isMonthFirst) cls += ' month-first';
+    el.className = cls;
+
+    const badges = [];
+    if(showMonthChip) badges.push(`<span class="mchip">${monthNames[m-1]}</span>`);
+    if(isStart && isEnd) badges.push('<span class="bound-flag">البداية</span>');
+    else if(isStart) badges.push('<span class="bound-flag">البداية</span>');
+    else if(isEnd) badges.push('<span class="bound-flag">النهاية</span>');
+    else if(s === today) badges.push('<span class="today-dot">اليوم</span>');
+
+    const badgesHtml = badges.length ? `<div class="day-badges">${badges.join('')}</div>` : '';
+
+    const noteHtml = g.note
+      ? `<div class="note-chip" title="${escapeHtml(g.note)}"><span>✦ ${escapeHtml(g.note)}</span></div>`
+      : '';
+
+    const moneyHtml = g.present
+      ? `<div class="money ${g.customRate ? 'custom-rate' : ''}"><span>${fmtMoney(g.rate)}</span>${g.customRate ? '<span title="أجرة معدّلة">✎</span>' : ''}</div>`
+      : '';
+
+    el.innerHTML = `
+      <div class="day-head">
+        <span class="num">${d}</span>
+        ${badgesHtml}
+      </div>
+      <div class="day-body">
+        <span class="tag">${g.label}</span>
+        ${noteHtml}
+      </div>
+      ${moneyHtml}
+    `;
+
+    el.addEventListener('click', () => openDayModal(s));
+    cal.appendChild(el);
+  }
+}
+
+function renderSummary(st){
+  let rows;
+  if(!st.hasRange){
+    rows = [
+      ['فترة الاحتساب', 'غير محددة (البيانات مصفّرة)'],
+      ['أيام الحضور المعتادة', '0 يوم'],
+      ['أيام الحضور الإضافية / المنقولة', '0 يوم'],
+      ['إجمالي أيام الحضور المستحقة للأجر', '0 يوم', 'row-highlight'],
+      ['إجمالي الأجور المستحقة', fmtMoney(0), 'row-highlight'],
+      ['المبالغ المدفوعة خلال الفترة', fmtMoney(0)],
+      ['الرصيد المتبقي', fmtMoney(0), 'row-settled']
+    ];
+  } else {
+    const endDayInfo = getDay(data.endDate);
+    rows = [
+      ['فترة الاحتساب', `${prettyDate(data.startDate)} ← ${prettyDate(data.endDate)} (${st.totalSpan} يوماً)`],
+      ['حالة يوم النهاية', `<span class="badge b-${endDayInfo.visualType === 'cancel' ? 'note' : endDayInfo.visualType}">${endDayInfo.fullLabel}</span>`],
+      ['أيام الحضور المعتادة (حسب المناوبة)', `${st.regularCount} يوم`],
+      ['أيام الحضور الإضافية / المنقولة', `${st.extraCount} يوم`],
+      ['أيام الإجازة / الإلغاء', `${st.offCount} إجازة${st.cancelCount ? ` + ${st.cancelCount} ملغى` : ''}`],
+      ['إجمالي أيام الحضور المستحقة للأجر', `${st.presentCount} يوم`, 'row-highlight'],
+      ['إجمالي الأجور المستحقة', fmtMoney(st.totalDue), 'row-highlight'],
+      ['المبالغ المدفوعة خلال الفترة', fmtMoney(st.periodPaid)],
+      [
+        st.remaining < 0 ? 'رصيد مدفوع مقدماً (زيادة)' : 'الرصيد المتبقي',
+        st.remaining < 0 ? fmtMoney(Math.abs(st.remaining)) : fmtMoney(st.remaining),
+        st.remaining <= 0 ? 'row-settled' : 'row-rem'
+      ]
+    ];
+  }
+
+  $('summary').innerHTML = rows.map(r => `
+    <tr class="${r[2] || ''}">
+      <td>${r[0]}</td>
+      <td>${r[1]}</td>
+    </tr>
+  `).join('');
+
+  const pct = st.totalDue > 0 ? Math.min(100, Math.round((st.periodPaid / st.totalDue) * 100)) : (st.periodPaid > 0 ? 100 : 0);
+  $('progressBar').style.width = pct + '%';
+  $('progressText').textContent = `${pct}% مسدّد`;
+  $('progressRatio').textContent = `${fmtMoney(st.periodPaid)} / ${fmtMoney(st.totalDue)}`;
+
+  if(!st.hasRange){
+    $('progressHint').textContent = 'حدد فترة زمنية في الأعلى لبدء الاحتساب.';
+  } else if(st.totalDue === 0){
+    $('progressHint').textContent = 'لا توجد مستحقات مسجلة في هذه الفترة.';
+  } else if(st.remaining <= 0){
+    $('progressHint').textContent = st.remaining === 0
+      ? 'تمت تصفية مستحقات هذه الفترة بالكامل.'
+      : `تم تسديد كامل الفترة مع رصيد زائد قدره ${fmtMoney(Math.abs(st.remaining))}.`;
+  } else {
+    $('progressHint').textContent = `يتبقى ${fmtMoney(st.remaining)} لإتمام حساب هذه الفترة.`;
+  }
+
+  $('allTimePaid').textContent = fmtMoney(st.allTimePaid);
+  $('modCount').textContent = `${st.notedCount} يوم`;
+}
+
+function renderLog(){
+  const inScope = d => {
+    if(logMode === 'all') return true;
+    if(!hasRange()) return false;
+    return d >= data.startDate && d <= data.endDate;
+  };
+
+  const overrideRows = Object.entries(data.overrides)
+    .filter(([date]) => inScope(date))
+    .map(([date, o]) => {
+      const g = getDay(date);
+      let badgeCls = 'b-note';
+      let label = g.fullLabel;
+      if(o.status === 'present' || o.status === 'moved') badgeCls = 'b-extra';
+      else if(o.status === 'off') badgeCls = 'b-note';
+      else if(g.note) { badgeCls = 'b-note'; label = g.fullLabel + ' • ملاحظة'; }
+      else badgeCls = g.present ? 'b-work' : 'b-off';
+
+      return {
+        date,
+        badgeCls,
+        label,
+        amount: g.present ? fmtMoney(g.rate) : '—',
+        note: g.note || (g.customRate ? 'تعديل أجرة اليوم' : '—'),
+        isPayment: false
+      };
+    });
+
+  const paymentRows = data.payments
+    .map((p, idx) => ({...p, idx}))
+    .filter(p => inScope(p.date))
+    .map(p => ({
+      date: p.date,
+      badgeCls: 'b-pay',
+      label: 'دفعة مالية',
+      amount: fmtMoney(p.amount),
+      note: p.note || '—',
+      isPayment: true,
+      idx: p.idx
+    }));
+
+  const all = [...overrideRows, ...paymentRows].sort((a, b) => a.date.localeCompare(b.date));
+
+  if(!all.length){
+    $('log').innerHTML = `<tr><td colspan="5" class="empty">لا توجد استثناءات أو ملاحظات أو دفعات مسجلة ${logMode === 'period' ? 'خلال هذه الفترة' : 'في السجل حتى الآن'}.</td></tr>`;
+    return;
+  }
+
+  $('log').innerHTML = all.map(r => `
+    <tr>
+      <td><strong>${prettyDate(r.date)}</strong><div class="hint" style="font-size:11px">${r.date}</div></td>
+      <td><span class="badge ${r.badgeCls}">${r.label}</span></td>
+      <td><strong>${r.amount}</strong></td>
+      <td>${escapeHtml(r.note)}</td>
+      <td class="no-print">
+        ${r.isPayment
+          ? `<button type="button" class="danger" style="padding:6px 11px;font-size:12px" onclick="deletePayment(${r.idx})">حذف</button>`
+          : `<button type="button" class="secondary" style="padding:6px 11px;font-size:12px" onclick="openDayModal('${r.date}')">تعديل</button>`
+        }
+      </td>
+    </tr>
+  `).join('');
+}
+
+// --- Day Modal Logic ---
+function setStatusChoice(val){
+  selectedStatus = val;
+  document.querySelectorAll('.status-opt').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.val === val);
+  });
+  $('swapBox').classList.toggle('show', val === 'moved');
+
+  const rateInput = $('dayRate');
+  const autoPresent = basePresent(selectedDate);
+  const willBePresent = val === 'present' || val === 'moved' || (val === 'auto' && autoPresent);
+
+  if(!willBePresent){
+    rateInput.value = 0;
+    rateInput.disabled = true;
+  } else {
+    rateInput.disabled = false;
+    if(Number(rateInput.value) === 0){
+      rateInput.value = data.rate;
+    }
+  }
+}
+
+function openDayModal(s){
+  selectedDate = s;
+  const g = getDay(s);
+  $('modalDatePretty').textContent = `${prettyDate(s, true)} (${s})`;
+  $('modalAutoInfo').innerHTML = g.scheduled
+    ? `<span>الجدول الأصلي لهذا اليوم:</span> <span class="badge b-work">حضور</span>`
+    : `<span>الجدول الأصلي لهذا اليوم:</span> <span class="badge b-off">إجازة</span>`;
+
+  $('dayRate').value = g.present ? g.rate : data.rate;
+  $('dayNote').value = g.note;
+  $('swapCancelDate').value = '';
+  $('swapCancelDate').min = data.startDate || '';
+  $('swapCancelDate').max = data.endDate || '';
+
+  setStatusChoice(g.status);
+  $('dayModalBack').classList.add('open');
+}
+window.openDayModal = openDayModal;
+
+function closeDayModal(){
+  $('dayModalBack').classList.remove('open');
+}
+
+function saveDay(){
+  const status = selectedStatus;
+  const note = $('dayNote').value.trim();
+  const autoPresent = basePresent(selectedDate);
+  const willBePresent = status === 'present' || status === 'moved' || (status === 'auto' && autoPresent);
+  const rate = willBePresent ? Number($('dayRate').value) : 0;
+
+  if(willBePresent && (!Number.isFinite(rate) || rate < 0)){
+    showToast('يرجى إدخال أجرة صحيحة');
+    return;
+  }
+
+  if(status === 'auto' && (!willBePresent || rate === Number(data.rate)) && !note){
+    delete data.overrides[selectedDate];
+  } else {
+    data.overrides[selectedDate] = { status, rate, note };
+  }
+
+  const swapDate = $('swapCancelDate').value;
+  if(status === 'moved' && swapDate && swapDate !== selectedDate){
+    data.overrides[swapDate] = {
+      status: 'off',
+      rate: 0,
+      note: `تم نقل دوام هذا اليوم إلى ${prettyDate(selectedDate)}`
+    };
+  }
+
+  data.isCleared = false;
+  persist();
+  closeDayModal();
+  render();
+  showToast('تم حفظ تعديل اليوم بنجاح');
+}
+
+// --- Payment Modal Logic ---
+function openPayModal(){
+  const today = todayYMD();
+  let defDate = today;
+  if(hasRange() && (defDate < data.startDate || defDate > data.endDate)){
+    defDate = data.endDate;
+  }
+  const st = periodStats();
+  $('payDate').value = defDate;
+  $('payAmount').value = st.remaining > 0 ? st.remaining : '';
+  $('payNote').value = '';
+  $('payModalBack').classList.add('open');
+  setTimeout(() => $('payAmount').focus(), 60);
+}
+
+function closePayModal(){
+  $('payModalBack').classList.remove('open');
+}
+
+function savePayment(){
+  const date = $('payDate').value;
+  const amount = Number($('payAmount').value);
+  const note = $('payNote').value.trim();
+
+  if(!date){
+    showToast('يرجى تحديد تاريخ الدفع');
+    return;
+  }
+  if(!Number.isFinite(amount) || amount <= 0){
+    showToast('يرجى إدخال مبلغ صحيح أكبر من صفر');
+    return;
+  }
+
+  data.payments.push({ date, amount, note });
+  data.isCleared = false;
+  persist();
+  closePayModal();
+  render();
+
+  if(!hasRange() || date < data.startDate || date > data.endDate){
+    showToast('تم حفظ الدفعة (خارج نطاق الفترة الحالية، راجع "كل السجل")');
+  } else {
+    showToast('تم تسجيل الدفعة المالية بنجاح');
+  }
+}
+
+function deletePayment(idx){
+  let ok = true;
+  try{ ok = window.confirm('هل أنت متأكد من حذف هذه الدفعة المالية؟'); }catch(e){ ok = true; }
+  if(ok){
+    data.payments.splice(idx, 1);
+    persist();
+    render();
+    showToast('تم حذف الدفعة');
+  }
+}
+window.deletePayment = deletePayment;
+
+// --- Export & Reset All Data ---
+function exportBackup(){
+  try{
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `helper-attendance-backup-${todayYMD()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('تم تصدير النسخة الاحتياطية');
+  }catch(e){
+    showToast('تعذّر التصدير في هذا المتصفح');
+  }
+}
+
+function openResetModal(){
+  $('resetModalBack').classList.add('open');
+}
+function closeResetModal(){
+  $('resetModalBack').classList.remove('open');
+}
+function performResetAll(){
+  safeRemove(KEY_V2);
+  safeRemove(KEY_V1);
+  data = makeEmptyData();
+  persist();
+  syncInputs();
+  render();
+  closeResetModal();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('تم تصفير كافة البيانات بنجاح ✓');
+}
+
+// --- Event Listeners ---
+$('saveSettings').onclick = () => {
+  const s = $('startDate').value;
+  let e = $('endDate').value;
+  const r = Number($('dailyRate').value);
+  const name = $('helperName').value.trim();
+
+  if(!s){ showToast('يرجى اختيار تاريخ البداية'); return; }
+  if(!e || e < s){
+    e = addDays(s, 29);
+    $('endDate').value = e;
+    showToast('تم ضبط تاريخ النهاية تلقائياً (30 يوماً)');
+  }
+  if(!Number.isFinite(r) || r < 0){ showToast('يرجى إدخال أجرة صحيحة'); return; }
+
+  data.startDate = s;
+  data.endDate = e;
+  data.rate = r;
+  data.helperName = name;
+  data.isCleared = false;
+  persist();
+  render();
+  showToast('تم تحديث الفترة والإعدادات');
+};
+
+$('startDate').onchange = () => {
+  const s = $('startDate').value;
+  if(!s){
+    data.startDate = '';
+    data.endDate = '';
+    data.isCleared = true;
+    $('endDate').value = '';
+    persist();
+    render();
+    return;
+  }
+  if(!$('endDate').value || $('endDate').value < s){
+    $('endDate').value = addDays(s, 29);
+  }
+  data.startDate = s;
+  data.endDate = $('endDate').value;
+  data.isCleared = false;
+  persist();
+  render();
+};
+
+$('endDate').onchange = () => {
+  const e = $('endDate').value;
+  if(!e) return;
+  if(!data.startDate){
+    showToast('يرجى تحديد تاريخ البداية أولاً');
+    $('endDate').value = '';
+    return;
+  }
+  if(e < data.startDate){
+    showToast('تاريخ النهاية لا يمكن أن يكون قبل تاريخ البداية');
+    $('endDate').value = data.endDate;
+    return;
+  }
+  data.endDate = e;
+  data.isCleared = false;
+  persist();
+  render();
+};
+
+document.querySelectorAll('.chip-btn[data-span]').forEach(btn => {
+  btn.onclick = () => {
+    const mode = btn.dataset.span;
+    if(mode === 'today'){
+      const t = todayYMD();
+      if(!data.startDate){
+        data.startDate = t;
+        data.endDate = t;
+      } else if(t < data.startDate){
+        showToast('تاريخ اليوم يسبق تاريخ البداية المحدد');
+        return;
+      } else {
+        data.endDate = t;
+      }
+    } else if(mode === 'nextCycle'){
+      if(!hasRange()){
+        data.startDate = todayYMD();
+        data.endDate = addDays(data.startDate, 29);
+      } else {
+        let nextStart = addDays(data.endDate, 1);
+        if(!basePresent(nextStart)){
+          nextStart = addDays(nextStart, 1);
+        }
+        data.startDate = nextStart;
+        data.endDate = addDays(nextStart, 29);
+      }
+      showToast('تم الانتقال إلى فترة دوام جديدة');
+    } else {
+      const days = Number(mode);
+      if(!data.startDate){
+        data.startDate = todayYMD();
+      }
+      data.endDate = addDays(data.startDate, days);
+    }
+    data.isCleared = false;
+    syncInputs();
+    persist();
+    render();
+  };
+});
+
+document.querySelectorAll('.status-opt').forEach(btn => {
+  btn.onclick = () => setStatusChoice(btn.dataset.val);
+});
+
+$('resetRateBtn').onclick = () => {
+  if(!$('dayRate').disabled){
+    $('dayRate').value = data.rate;
+  }
+};
+$('saveDay').onclick = saveDay;
+$('clearDay').onclick = () => {
+  delete data.overrides[selectedDate];
+  persist();
+  closeDayModal();
+  render();
+  showToast('تمت إعادة اليوم إلى الجدول التلقائي');
+};
+$('closeDayModal').onclick = closeDayModal;
+$('cancelDayModal').onclick = closeDayModal;
+$('dayModalBack').onclick = e => { if(e.target === $('dayModalBack')) closeDayModal(); };
+
+$('openPayBtn').onclick = openPayModal;
+$('closePayModal').onclick = closePayModal;
+$('cancelPayModal').onclick = closePayModal;
+$('payModalBack').onclick = e => { if(e.target === $('payModalBack')) closePayModal(); };
+$('savePayBtn').onclick = savePayment;
+$('fillRemainingBtn').onclick = () => {
+  const st = periodStats();
+  if(st.remaining > 0){
+    $('payAmount').value = st.remaining;
+  } else {
+    showToast('لا يوجد مبلغ متبقٍ لهذه الفترة');
+  }
+};
+
+$('openResetBtn').onclick = openResetModal;
+$('openResetBtn2').onclick = openResetModal;
+$('closeResetModal').onclick = closeResetModal;
+$('cancelResetModal').onclick = closeResetModal;
+$('resetModalBack').onclick = e => { if(e.target === $('resetModalBack')) closeResetModal(); };
+$('confirmResetBtn').onclick = performResetAll;
+$('backupBeforeResetBtn').onclick = exportBackup;
+
+$('tabPeriod').onclick = () => {
+  logMode = 'period';
+  $('tabPeriod').classList.add('active');
+  $('tabAll').classList.remove('active');
+  renderLog();
+};
+$('tabAll').onclick = () => {
+  logMode = 'all';
+  $('tabAll').classList.add('active');
+  $('tabPeriod').classList.remove('active');
+  renderLog();
+};
+
+$('exportBtn').onclick = exportBackup;
+$('importBtn').onclick = () => $('importFile').click();
+$('importFile').onchange = async e => {
+  const f = e.target.files[0];
+  if(!f) return;
+  try{
+    const x = JSON.parse(await f.text());
+    if(!x || typeof x !== 'object' || typeof x.overrides !== 'object') throw 0;
+    let ok = true;
+    try{ ok = window.confirm('سيتم استبدال البيانات الحالية بالنسخة الاحتياطية المختارة. هل تتابع؟'); }catch(err){ ok = true; }
+    if(ok){
+      data = {
+        helperName: x.helperName || '',
+        startDate: x.startDate || '',
+        endDate: x.endDate && x.endDate >= (x.startDate || '') ? x.endDate : (x.startDate ? addDays(x.startDate, 29) : ''),
+        rate: Number.isFinite(Number(x.rate)) ? Number(x.rate) : 12500,
+        overrides: x.overrides || {},
+        payments: Array.isArray(x.payments) ? x.payments : [],
+        isCleared: !x.startDate
+      };
+      persist();
+      syncInputs();
+      render();
+      showToast('تم استيراد النسخة الاحتياطية بنجاح');
+    }
+  }catch(err){
+    showToast('الملف غير صالح أو لا يحتوي نسخة احتياطية مطابقة');
+  }
+  e.target.value = '';
+};
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    closeDayModal();
+    closePayModal();
+    closeResetModal();
+  }
+});
+
+function syncInputs(){
+  $('startDate').value = data.startDate;
+  $('endDate').value = data.endDate;
+  $('dailyRate').value = data.rate;
+  $('helperName').value = data.helperName;
+}
+
+// Init
+load();
+syncInputs();
+render();
+</script>
+</body>
+</html>
